@@ -4,5 +4,7 @@ import city from './city.js';
 import hub from './hub.js';
 import highway from './highway.js';
 import rail from './rail.js';
+import airport from './airport.js';
+import port from './port.js';
 
-export const scenes = [doorstep, city, hub, highway, rail];
+export const scenes = [doorstep, city, hub, highway, rail, airport, port];
