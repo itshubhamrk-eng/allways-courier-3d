@@ -24,7 +24,41 @@ export const theme = {
     { value: 12, suffix: ' M', label: 'Parcels a year' },
   ],
   services: [],
-  demo: { tracking: {}, rates: [] },
+  // Demo data only. Nothing here talks to a server.
+  demo: {
+    tracking: {
+      AWC1001: { status: 'in_transit', sceneId: 'highway', eta: 'Tomorrow, by 6 pm', events: [
+        { time: 'Today, 9:42 pm', place: 'NH 48, near Vadodara', text: 'On the road to Delhi hub' },
+        { time: 'Today, 6:15 pm', place: 'Pune sorting hub', text: 'Sorted and loaded on line-haul truck' },
+        { time: 'Today, 4:30 pm', place: 'Pune city', text: 'Picked up by rider' },
+        { time: 'Today, 4:02 pm', place: 'Online', text: 'Pickup booked' },
+      ] },
+      AWC1002: { status: 'out_for_delivery', sceneId: 'delivered', eta: 'Today, by 1 pm', events: [
+        { time: 'Today, 8:10 am', place: 'Delhi, Karol Bagh', text: 'Out for delivery' },
+        { time: 'Today, 5:25 am', place: 'Delhi hub', text: 'Arrived at delivery hub' },
+        { time: 'Yesterday, 11:50 pm', place: 'Delhi airport', text: 'Landed, cleared cargo terminal' },
+        { time: 'Yesterday, 9:20 pm', place: 'Pune airport', text: 'Departed on express flight' },
+        { time: 'Yesterday, 6:05 pm', place: 'Pune sorting hub', text: 'Sorted for air' },
+        { time: 'Yesterday, 3:40 pm', place: 'Pune city', text: 'Picked up by rider' },
+      ] },
+      AWC1003: { status: 'delivered', sceneId: 'delivered', eta: 'Delivered, Monday 11:24 am', events: [
+        { time: 'Mon, 11:24 am', place: 'Kochi, Fort Kochi', text: 'Delivered. Signed by receiver' },
+        { time: 'Mon, 8:45 am', place: 'Kochi', text: 'Out for delivery' },
+        { time: 'Sun, 7:30 pm', place: 'Kochi port', text: 'Container unloaded, customs cleared' },
+        { time: 'Thu, 6:00 am', place: 'Mumbai port', text: 'Sailed on coastal vessel' },
+        { time: 'Wed, 2:15 pm', place: 'Mumbai port', text: 'Container loaded' },
+        { time: 'Tue, 10:40 pm', place: 'Mumbai rail yard', text: 'Arrived by rail' },
+        { time: 'Mon, 9:10 pm', place: 'Pune rail yard', text: 'Loaded on freight train' },
+        { time: 'Mon, 3:00 pm', place: 'Pune warehouse', text: 'Collected from sender' },
+      ] },
+    },
+    rates: [
+      { service: 'Surface', base: 60, perKg: 18, days: '4 to 6 days' },
+      { service: 'Rail Saver', base: 50, perKg: 14, days: '5 to 7 days' },
+      { service: 'Express Air', base: 120, perKg: 45, days: '1 to 2 days' },
+      { service: 'Same Day', base: 150, perKg: 30, days: 'Today', sameCityOnly: true },
+    ],
+  },
 };
 
 /** Push the brand into CSS variables and the page title. */

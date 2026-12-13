@@ -11,6 +11,8 @@ import { sceneAt } from './core/timeline.js';
 import { scenes } from './scenes/index.js';
 import { SCENES, progressOf } from './core/timeline.js';
 import { mountCaptions } from './ui/captions.js';
+import { mountTrack } from './ui/track.js';
+import { mountRate } from './ui/rate.js';
 import { mountRail } from './ui/rail.js';
 
 applyTheme(theme, document.documentElement);
@@ -42,6 +44,8 @@ export function jumpTo(id, t = 0.02) {
 }
 const captions = mountCaptions(document.getElementById('captions'), theme.captions, theme.numbers);
 const rail = mountRail(document.getElementById('rail'), SCENES, theme.captions, (id) => jumpTo(id), document.getElementById('progress'));
+mountTrack(document.getElementById('track-form'), document.getElementById('track-input'), (id) => jumpTo(id, 0.5));
+mountRate(document.getElementById('rate-button'));
 const hint = document.getElementById('hint');
 function updateOverlay(p) {
   captions.update(p); rail.update(p);
