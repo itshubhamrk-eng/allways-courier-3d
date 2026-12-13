@@ -16,3 +16,20 @@ export function textTexture(text, { w = 512, h = 128, bg = '#ffffff', fg = '#000
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
 }
+
+/** Grid of lit and dark windows for building fronts, used as an emissive map. Deterministic per seed. */
+export function windowTexture(seed = 1, cols = 4, rows = 8) {
+  const canvas = typeof document !== 'undefined' ? document.createElement('canvas') : null;
+  let g = null;
+  try { g = canvas?.getContext('2d') ?? null; } catch { g = null; }
+  if (!g) return new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  canvas.width = cols * 16; canvas.height = rows * 16;
+  g.fillStyle = '#000'; g.fillRect(0, 0, canvas.width, canvas.height);
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    if (rnd() < 0.6) { g.fillStyle = rnd() < 0.2 ? '#bfe4ff' : '#ffd9a0'; g.fillRect(x * 16 + 4, y * 16 + 4, 9, 9); }
+  }
+  const t = new THREE.CanvasTexture(canvas);
+  t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}

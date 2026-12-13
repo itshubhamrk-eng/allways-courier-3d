@@ -57,10 +57,9 @@ if (tierName === 'stills') {
   const sky = createSky(stage);
 
   const journey = createJourney({ stage, sky, theme, scenes });
-  if (!scenes.length) {   // nothing built yet: a bare ground so the parcel has somewhere to sit
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x7fae6a, roughness: 1 }));
-    ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; stage.scene.add(ground);
-  }
+  // one ground for the whole journey; scenes lay roads, water and floors on top of it
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(2400, 900), new THREE.MeshStandardMaterial({ color: 0x7fae6a, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.x = 420; ground.receiveShadow = true; stage.scene.add(ground);
 
   const resize = () => stage.resize(viewportEl.clientWidth, viewportEl.clientHeight);
   addEventListener('resize', resize); addEventListener('orientationchange', resize); resize();

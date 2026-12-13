@@ -39,6 +39,7 @@ export function createJourney({ stage, sky, theme, scenes }) {
       const active = activeScenes(p);
       active.forEach(ensure);
       instances.forEach((inst, i) => { if (inst) inst.group.visible = active.includes(i); });
+      sky.update(p, parcel.group.position);        // first, so scenes read this frame's night level
       instances[index - 1]?.update(1, time);
       instances[index + 1]?.update(0, time);
       const current = instances[index];
@@ -50,7 +51,6 @@ export function createJourney({ stage, sky, theme, scenes }) {
         parcel.group.position.set(0, 0.35, 0);
       }
       parcel.update(time);
-      sky.update(p, parcel.group.position);
       rig.update(parcel.group.position, current?.cameraKeys ?? REST_KEYS, t, time, stage.portrait);
     },
   };
