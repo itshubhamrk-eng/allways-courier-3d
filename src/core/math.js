@@ -21,3 +21,15 @@ export function arc(a, b, t, lift, out) {
   out.y += Math.sin(Math.PI * c) * lift;
   return out;
 }
+
+/** Point at fraction u (0..1, by distance) along a path of straight segments. */
+export function polyline(points, u, out) {
+  let total = 0; const lengths = [];
+  for (let i = 1; i < points.length; i++) { const d = points[i].distanceTo(points[i - 1]); lengths.push(d); total += d; }
+  let left = clamp01(u) * total;
+  for (let i = 0; i < lengths.length; i++) {
+    if (left <= lengths[i] || i === lengths.length - 1) return out.copy(points[i]).lerp(points[i + 1], lengths[i] ? Math.min(1, left / lengths[i]) : 0);
+    left -= lengths[i];
+  }
+  return out.copy(points[points.length - 1]);
+}
