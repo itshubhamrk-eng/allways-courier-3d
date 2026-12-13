@@ -32,7 +32,7 @@ export function createSky(stage) {
       lerpStops(SKY, p, scene.background); scene.fog.color.copy(scene.background);
       lerpStops(SUN, p, sun.color);
       sun.intensity = lerp(2.4, 0.35, night);
-      hemi.intensity = lerp(0.9, 0.22, night);
+      hemi.intensity = lerp(0.9, 0.3, night);
       hemi.color.copy(scene.background).lerp(WHITE, 0.5);
       for (const [target, max, key] of nightTargets) target[key] = night * max;
       if (stage.bloomPass.enabled) stage.bloomPass.strength = stage.tier.bloom * lerp(0.7, 1, night);
