@@ -5,8 +5,9 @@ test('one caption per scene, in order, fully written', () => {
   expect(theme.captions.map((c) => c.id)).toEqual(SCENES.map((s) => s.id));
   theme.captions.forEach((c) => { expect(c.step).toBeTruthy(); expect(c.title).toBeTruthy(); expect(c.body).toBeTruthy(); });
 });
-test('placeholder brand values', () => {
-  expect(theme.name).toBe('ARROVA');
+test('brand values', () => {
+  expect(theme.name).toBe('All Ways Courier and Logistics');
+  expect(theme.logoText).toBe('ALL WAYS');
   expect(theme.colors.brand).toBe('#ff5a1f');
   expect(theme.colors.ink).toBe('#18225a');
   expect(theme.currency).toBe('₹');

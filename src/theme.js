@@ -1,7 +1,7 @@
 // The only file that knows the brand. Swap the client in here: name, colours, copy, demo data.
 export const theme = {
-  name: 'ARROVA',
-  logoText: 'ARROVA',
+  name: 'All Ways Courier and Logistics',
+  logoText: 'ALL WAYS',            // short form painted on vehicles, signs and the top bar
   tagline: 'Courier and logistics, every way it can travel',
   currency: '₹',
   colors: { brand: '#ff5a1f', ink: '#18225a', paper: '#ffffff', ok: '#22c55e' },
