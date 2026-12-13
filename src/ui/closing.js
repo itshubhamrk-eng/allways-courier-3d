@@ -1,5 +1,6 @@
 // Everything below the 3D journey: about, services, numbers, call to action, footer. Plain HTML, no 3D.
 import { openPanel, el } from './panel.js';
+import { stillPath } from './stills.js';
 
 const PHONE = /^\+?[0-9][0-9 \-]{6,17}$/;
 
@@ -46,6 +47,7 @@ export function mountClosing(root, theme, { onBookPickup, onTalkToSales, onJump 
   const grid = el('div', 'cards');
   theme.services.forEach((s) => {
     const card = el('article', 'card'), media = el('div', 'card-media'); media.dataset.scene = s.sceneId;
+    media.style.backgroundImage = `url(${stillPath(s.sceneId)}), linear-gradient(135deg, ${theme.colors.ink}, ${theme.colors.brand})`;
     const go = el('button', 'card-link', 'See it on the journey'); go.type = 'button'; go.addEventListener('click', () => onJump(s.sceneId));
     card.append(media, el('h3', '', s.title), el('p', '', s.text), go); grid.append(card);
   });

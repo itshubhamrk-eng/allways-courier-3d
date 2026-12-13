@@ -133,3 +133,14 @@ button, input, textarea { font: inherit; }
 @media (max-width: 720px) { .cards, .about-points { grid-template-columns: 1fr; } .foot-note { margin-left: 0; } }
 .topbar { transition: background .25s; }
 .topbar.solid { background: var(--ink); box-shadow: 0 6px 24px rgba(10, 14, 40, .18); }
+
+/* picture version of the journey (no WebGL, or reduced motion) */
+#journey.stills { background: var(--ink); color: #fff; padding: 84px 0 40px; }
+.still { max-width: 1100px; margin: 0 auto 56px; padding: 0 clamp(16px, 4vw, 40px); display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(18px, 4vw, 48px); align-items: center; scroll-margin-top: 90px; }
+.still:nth-child(even) img { order: 2; }
+.still img { width: 100%; height: auto; border-radius: 22px; background: linear-gradient(135deg, #24306f, var(--brand)); display: block; }
+.still .step { color: var(--brand); font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+.still h2 { font-size: clamp(26px, 3.6vw, 44px); line-height: 1.08; margin: 0 0 12px; font-weight: 800; }
+.still p { margin: 0; line-height: 1.6; opacity: .85; }
+.no3d .topbar { background: var(--ink); }
+@media (max-width: 720px) { .still { grid-template-columns: 1fr; } .still:nth-child(even) img { order: 0; } }

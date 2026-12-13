@@ -2,7 +2,7 @@ import '@fontsource-variable/outfit';
 import './styles.css';
 import * as THREE from 'three';
 import { theme, applyTheme } from './theme.js';
-import { pickTier } from './core/quality.js';
+import { pickTier, FrameGovernor, TIER_ORDER } from './core/quality.js';
 import { progressFromRect } from './core/scroll.js';
 import { createStage } from './core/stage.js';
 import { createSky } from './core/sky.js';
@@ -17,6 +17,7 @@ import { rateForm } from './ui/rate.js';
 import { mountTrack } from './ui/track.js';
 import { mountRate } from './ui/rate.js';
 import { mountRail } from './ui/rail.js';
+import { mountStills } from './ui/stills.js';
 
 applyTheme(theme, document.documentElement);
 document.querySelectorAll('[data-logo]').forEach((el) => { el.textContent = theme.logoText; });
@@ -42,6 +43,8 @@ const readProgress = () => progressFromRect(journeyEl.getBoundingClientRect(), v
 
 /** Scroll the page so the journey shows the given scene. */
 export function jumpTo(id, t = 0.02) {
+  const still = document.getElementById(`still-${id}`);
+  if (still) { still.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   const travel = journeyEl.offsetHeight - viewportEl.clientHeight;
   scrollTo({ top: journeyEl.offsetTop + travel * progressOf(id, t), behavior: 'smooth' });
 }
@@ -51,7 +54,7 @@ mountTrack(document.getElementById('track-form'), document.getElementById('track
 mountRate(document.getElementById('rate-button'));
 mountClosing(document.getElementById('closing'), theme, { onJump: (id) => jumpTo(id, 0.5) });
 // the top bar sits on the 3D scene during the journey and needs its own background once the page below scrolls under it
-const topbar = document.querySelector('.topbar'), journeyEl = document.getElementById('journey');
+const topbar = document.querySelector('.topbar');
 const solidBar = () => topbar.classList.toggle('solid', journeyEl.getBoundingClientRect().bottom < 70);
 addEventListener('scroll', solidBar, { passive: true }); solidBar();
 document.querySelectorAll('[data-open-rate]').forEach((link) => link.addEventListener('click', (e) => { e.preventDefault(); openPanel('Get a rate', rateForm()); }));
@@ -62,9 +65,15 @@ function updateOverlay(p) {
 }
 updateOverlay(readProgress());
 
-if (tierName === 'stills') {
+/** Give up on live 3D and show the picture version instead. */
+function showStills() {
   document.documentElement.classList.add('no3d');
+  mountStills(journeyEl, theme);
   loader.classList.add('done');
+}
+
+if (tierName === 'stills') {
+  showStills();
 } else {
   const stage = createStage(canvas, tierName);
   const sky = createSky(stage);
@@ -76,27 +85,55 @@ if (tierName === 'stills') {
 
   const resize = () => stage.resize(viewportEl.clientWidth, viewportEl.clientHeight);
   addEventListener('resize', resize); addEventListener('orientationchange', resize); resize();
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.documentElement.classList.add('no3d'); });
 
-  let target = readProgress(), p = target, first = true;
+  let target = readProgress(), p = target, first = true, running = true;
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); running = false; showStills(); });
   addEventListener('scroll', () => { target = readProgress(); }, { passive: true });
+
+  // quality only ever steps down: high, medium, low. Never back up, never to stills.
+  const governor = new FrameGovernor({
+    onDowngrade() {
+      const next = TIER_ORDER[TIER_ORDER.indexOf(stage.tierName) + 1];
+      if (next) { stage.setTier(next); journey.rebuild(); resize(); }
+    },
+  });
+  document.addEventListener('visibilitychange', () => governor.reset());
+
   const clock = new THREE.Clock();
-  function frame() {
+  function frame(now) {
+    if (!running) return;
     p += (target - p) * 0.08;
     if (Math.abs(target - p) < 0.00002) p = target;
     journey.setProgress(p);
     updateOverlay(p);
     journey.frame(clock.getElapsedTime());
     stage.render();
-    if (first) { first = false; loader.classList.add('done'); }
+    if (first) { first = false; loader.classList.add('done'); } else governor.tick(now);
     requestAnimationFrame(frame);
   }
   if (import.meta.env.DEV) {
+    const HERO = [0.058, 0.2, 0.294, 0.415, 0.535, 0.68, 0.755, 0.862, 0.998];        // the best-looking moment of each scene
     window.__journey = {
-      stage, journey, sceneAt,
+      stage, journey, sceneAt, governor,
       get p() { return p; }, get tier() { return stage.tierName; },
       set(v) { target = p = v; },
-      setTier(name) { stage.setTier(name); journey.rebuild(); },
+      setTier(name) { stage.setTier(name); journey.rebuild(); resize(); },
+      /** Dev only: render each scene's hero frame and save it to public/stills through the dev server. */
+      async captureStills(width = 1200, height = 675) {
+        running = false;
+        const out = document.createElement('canvas'); out.width = width; out.height = height;
+        const saved = [];
+        for (let i = 0; i < HERO.length; i++) {
+          stage.resize(width, height); journey.setProgress(HERO[i]);
+          for (let k = 0; k < 3; k++) { journey.frame(2); stage.render(); }
+          out.getContext('2d').drawImage(canvas, 0, 0, width, height);
+          const blob = await new Promise((done) => out.toBlob(done, 'image/jpeg', 0.8));
+          const res = await fetch(`/__stills/scene-${i + 1}.jpg`, { method: 'POST', headers: { 'x-stills': '1' }, body: blob });
+          saved.push(`scene-${i + 1}.jpg ${Math.round(blob.size / 1024)} kB ${res.status}`);
+        }
+        resize(); running = true; requestAnimationFrame(frame);
+        return saved;
+      },
     };
   }
   requestAnimationFrame(frame);
