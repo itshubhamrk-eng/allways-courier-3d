@@ -23,7 +23,26 @@ export const theme = {
     { value: 98, suffix: '%', label: 'Delivered on time' },
     { value: 12, suffix: ' M', label: 'Parcels a year' },
   ],
-  services: [],
+  // Placeholder story for the pitch. Replace with the client's own words.
+  about: {
+    title: 'About All Ways Courier and Logistics',
+    lead: 'Courier moves a parcel. Logistics moves a business. We do both, by every route there is.',
+    body: 'A courier collects one shipment from one door and gets it to another, quickly and with proof. Logistics is the bigger picture behind it: storing goods, planning routes, choosing road, rail, air or sea, clearing paperwork and keeping every handover on record. All Ways brings the two together under one roof and one tracking number, so a single envelope and a forty-foot container get the same care.',
+    points: [
+      { title: 'One company, every mode', text: 'Riders, vans, trucks, freight trains, cargo flights and container ships, planned as one network instead of five vendors.' },
+      { title: 'Scanned at every handover', text: 'Each time your parcel changes hands it is scanned, so you always know where it is and who has it.' },
+      { title: 'Built for people and for business', text: 'Send a gift across town or run a whole supply chain: same team, same tracking, pricing that fits the load.' },
+      { title: 'People who pick up the phone', text: 'A named contact for business accounts and real support for everyone, from booking to proof of delivery.' },
+    ],
+  },
+  services: [
+    { title: 'Doorstep Courier', sceneId: 'doorstep', text: 'Documents and parcels collected from your door and delivered across the city or the country.' },
+    { title: 'Surface Transport', sceneId: 'highway', text: 'Part loads and full truck loads on fixed overnight routes between major cities.' },
+    { title: 'Rail Freight', sceneId: 'rail', text: 'Heavy and bulk consignments by container train, at lower cost and lower emissions.' },
+    { title: 'Air Cargo', sceneId: 'airport', text: 'Next-morning express for urgent, high-value and time-critical shipments.' },
+    { title: 'Sea Freight', sceneId: 'port', text: 'Full and shared containers worldwide, with customs clearance handled for you.' },
+    { title: 'Warehousing', sceneId: 'hub', text: 'Storage, pick and pack, and order fulfilment from hubs close to your customers.' },
+  ],
   // Demo data only. Nothing here talks to a server.
   demo: {
     tracking: {

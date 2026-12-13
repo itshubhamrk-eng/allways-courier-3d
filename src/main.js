@@ -11,6 +11,9 @@ import { sceneAt } from './core/timeline.js';
 import { scenes } from './scenes/index.js';
 import { SCENES, progressOf } from './core/timeline.js';
 import { mountCaptions } from './ui/captions.js';
+import { mountClosing } from './ui/closing.js';
+import { openPanel } from './ui/panel.js';
+import { rateForm } from './ui/rate.js';
 import { mountTrack } from './ui/track.js';
 import { mountRate } from './ui/rate.js';
 import { mountRail } from './ui/rail.js';
@@ -46,6 +49,12 @@ const captions = mountCaptions(document.getElementById('captions'), theme.captio
 const rail = mountRail(document.getElementById('rail'), SCENES, theme.captions, (id) => jumpTo(id), document.getElementById('progress'));
 mountTrack(document.getElementById('track-form'), document.getElementById('track-input'), (id) => jumpTo(id, 0.5));
 mountRate(document.getElementById('rate-button'));
+mountClosing(document.getElementById('closing'), theme, { onJump: (id) => jumpTo(id, 0.5) });
+// the top bar sits on the 3D scene during the journey and needs its own background once the page below scrolls under it
+const topbar = document.querySelector('.topbar'), journeyEl = document.getElementById('journey');
+const solidBar = () => topbar.classList.toggle('solid', journeyEl.getBoundingClientRect().bottom < 70);
+addEventListener('scroll', solidBar, { passive: true }); solidBar();
+document.querySelectorAll('[data-open-rate]').forEach((link) => link.addEventListener('click', (e) => { e.preventDefault(); openPanel('Get a rate', rateForm()); }));
 const hint = document.getElementById('hint');
 function updateOverlay(p) {
   captions.update(p); rail.update(p);
