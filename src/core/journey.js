@@ -4,6 +4,7 @@ import { createParcel } from './parcel.js';
 import { createRig } from './camera-rig.js';
 import { makeContext } from '../scenes/context.js';
 
+const REST_FOG = [40, 190];
 const REST_KEYS = [{ t: 0, offset: [6, 3, 9], look: [0, 0.4, 0] }, { t: 1, offset: [6, 3, 9], look: [0, 0.4, 0] }];
 
 /**
@@ -47,6 +48,8 @@ export function createJourney({ stage, sky, theme, scenes }) {
         current.update(t, time);
         current.parcel(t, parcel.group.position);
         parcel.setDelivered(current.delivered ? current.delivered(t) : 0);
+        const fog = current.fog ? current.fog(t) : REST_FOG;      // a scene may open the fog, e.g. for a high map view
+        if (stage.scene.fog) { stage.scene.fog.near = fog[0]; stage.scene.fog.far = fog[1]; }
       } else {
         parcel.group.position.set(0, 0.35, 0);
       }

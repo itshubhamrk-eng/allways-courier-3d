@@ -40,7 +40,7 @@ export function jumpTo(id, t = 0.02) {
   const travel = journeyEl.offsetHeight - viewportEl.clientHeight;
   scrollTo({ top: journeyEl.offsetTop + travel * progressOf(id, t), behavior: 'smooth' });
 }
-const captions = mountCaptions(document.getElementById('captions'), theme.captions);
+const captions = mountCaptions(document.getElementById('captions'), theme.captions, theme.numbers);
 const rail = mountRail(document.getElementById('rail'), SCENES, theme.captions, (id) => jumpTo(id), document.getElementById('progress'));
 const hint = document.getElementById('hint');
 function updateOverlay(p) {

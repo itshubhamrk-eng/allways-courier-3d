@@ -16,7 +16,13 @@ export const theme = {
     { id: 'network', step: '08 · One network', title: 'However it needs to travel.', body: 'Road, rail, air and sea, joined into one journey you can follow from start to finish.' },
     { id: 'delivered', step: '09 · Delivered', title: 'Right hands. Right on time.', body: 'Proof of delivery reaches you the moment the door opens.' },
   ],
-  numbers: [],
+  // Placeholder figures for the pitch. Replace with the client's real numbers before anything goes public.
+  numbers: [
+    { value: 19000, suffix: '+', label: 'PIN codes served' },
+    { value: 220, suffix: '+', label: 'Countries and territories' },
+    { value: 98, suffix: '%', label: 'Delivered on time' },
+    { value: 12, suffix: ' M', label: 'Parcels a year' },
+  ],
   services: [],
   demo: { tracking: {}, rates: [] },
 };

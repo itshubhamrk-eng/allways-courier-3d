@@ -26,3 +26,13 @@ test('hidden captions are hidden from screen readers too', () => {
   expect(root.querySelectorAll('section.caption')[0].getAttribute('aria-hidden')).toBe('true');
   expect(root.querySelectorAll('section.caption')[2].getAttribute('aria-hidden')).toBe('false');
 });
+
+test('network caption carries three counters that count up through its scene', () => {
+  const root = document.createElement('div'); const captions = mountCaptions(root, theme.captions, theme.numbers);
+  const cells = root.querySelectorAll('section.caption[data-scene="network"] .counters b');
+  expect(cells.length).toBe(3); expect(root.querySelectorAll('.counters').length).toBe(1);
+  captions.update(0.81); expect(cells[0].textContent).toBe(`0${theme.numbers[0].suffix}`);
+  captions.update(0.9); expect(cells[0].textContent).toBe(`${theme.numbers[0].value.toLocaleString('en-IN')}${theme.numbers[0].suffix}`);
+  captions.update(0.855); const mid = Number(cells[0].textContent.replace(/[^0-9]/g, ''));
+  expect(mid).toBeGreaterThan(0); expect(mid).toBeLessThan(theme.numbers[0].value);
+});

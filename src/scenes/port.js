@@ -21,7 +21,7 @@ export default {
     const brand = paint(theme.colors.brand), ink = paint(theme.colors.ink), steel = metal(0x8b919c, { roughness: 0.5 }), yellow = paint(0xf2c230);
 
     // sea, and the quay standing in it
-    const sea = mesh(new THREE.PlaneGeometry(1500, 900), new THREE.MeshStandardMaterial({ color: 0x1f6fa8, roughness: 0.3, metalness: 0 }), QX + 640, 0.04, 0); sea.rotation.x = -Math.PI / 2; sea.castShadow = false; group.add(sea);
+    const sea = mesh(new THREE.PlaneGeometry(530, 1200), new THREE.MeshStandardMaterial({ color: 0x1f6fa8, roughness: 0.3, metalness: 0 }), QX + 155, 0.3, 0); sea.rotation.x = -Math.PI / 2; sea.castShadow = false; group.add(sea);
     group.add(box(150, QUAY_TOP, 140, matte(0x9a9ca3), QX - 5, QUAY_TOP / 2, QUAY_EDGE - 70));
     group.add(box(150, 0.3, 0.6, yellow, QX - 5, QUAY_TOP + 0.15, QUAY_EDGE - 0.5));
     for (let x = QX - 70; x <= QX + 60; x += 13) group.add(roundedBox(0.7, 0.6, 0.7, 0.2, ink, x, QUAY_TOP + 0.3, QUAY_EDGE - 1.6));     // bollards
@@ -61,7 +61,7 @@ export default {
     quayBox.castShadow = false; quayBox.userData.seeThrough = true; group.add(quayBox);
     const other = box(CONTAINER.length, CONTAINER.height, CONTAINER.width, paint('#2f7f86', { roughness: 0.7 }), 0, 0, 0); other.userData.seeThrough = true; group.add(other);
     const wake = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false }));
-    wake.rotation.x = -Math.PI / 2; wake.position.y = 0.08; group.add(wake);
+    wake.rotation.x = -Math.PI / 2; wake.position.y = 0.36; group.add(wake);
     const sun = new THREE.Mesh(new THREE.CircleGeometry(26, 40), new THREE.MeshBasicMaterial({ color: 0xffc27a, fog: false, transparent: true, opacity: 0 })); sun.rotation.y = -Math.PI / 2 + 0.5; group.add(sun);
     const quayLight = new THREE.PointLight(0xfff0d0, 0, 90, 1.1); quayLight.position.set(QX, 24, QUAY_EDGE + 14); group.add(quayLight);
 
@@ -94,8 +94,8 @@ export default {
         const loop = (time * 0.12) % 1, up = Math.sin(Math.PI * loop), oz = QUAY_EDGE - 8 + (SZ - QUAY_EDGE + 8) * ss(0.15, 0.85, loop);
         other.position.set(QX + 2 * (CONTAINER.length + 0.5), QUAY_TOP + CONTAINER.height / 2 + 4 + up * 14, oz); cranes[1].set(oz, other.position.y + CONTAINER.height / 2 + 0.15);
         const moving = ss(SET, SET + 0.1, t);
-        wake.material.opacity = 0.5 * moving; wake.position.set(x - ship.userData.length / 2 - 16 * moving, 0.08, SZ); wake.scale.set(8 + 44 * moving, ship.userData.width * (0.8 + 0.5 * moving), 1);
-        sun.material.opacity = ss(0.55, 0.9, t) * (1 - night); sun.position.set(x + 330, 10, SZ - 40);
+        wake.material.opacity = 0.5 * moving; wake.position.set(x - ship.userData.length / 2 - 16 * moving, 0.36, SZ); wake.scale.set(8 + 44 * moving, ship.userData.width * (0.8 + 0.5 * moving), 1);
+        sun.material.opacity = ss(0.55, 0.85, t) * (1 - ss(0.92, 1, t)) * (1 - night);   // gone by the end, so the map view above never sees it sun.position.set(x + 330, 10, SZ - 40);
         quayLight.intensity = night * 80;
       },
       parcel,
