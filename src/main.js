@@ -9,6 +9,9 @@ import { createSky } from './core/sky.js';
 import { createJourney } from './core/journey.js';
 import { sceneAt } from './core/timeline.js';
 import { scenes } from './scenes/index.js';
+import { SCENES, progressOf } from './core/timeline.js';
+import { mountCaptions } from './ui/captions.js';
+import { mountRail } from './ui/rail.js';
 
 applyTheme(theme, document.documentElement);
 document.querySelectorAll('[data-logo]').forEach((el) => { el.textContent = theme.logoText; });
@@ -31,6 +34,20 @@ function detect() {
 
 const tierName = pickTier(detect());
 const readProgress = () => progressFromRect(journeyEl.getBoundingClientRect(), viewportEl.clientHeight);
+
+/** Scroll the page so the journey shows the given scene. */
+export function jumpTo(id, t = 0.02) {
+  const travel = journeyEl.offsetHeight - viewportEl.clientHeight;
+  scrollTo({ top: journeyEl.offsetTop + travel * progressOf(id, t), behavior: 'smooth' });
+}
+const captions = mountCaptions(document.getElementById('captions'), theme.captions);
+const rail = mountRail(document.getElementById('rail'), SCENES, theme.captions, (id) => jumpTo(id), document.getElementById('progress'));
+const hint = document.getElementById('hint');
+function updateOverlay(p) {
+  captions.update(p); rail.update(p);
+  hint.style.opacity = p < 0.01 ? '' : '0';
+}
+updateOverlay(readProgress());
 
 if (tierName === 'stills') {
   document.documentElement.classList.add('no3d');
@@ -56,6 +73,7 @@ if (tierName === 'stills') {
     p += (target - p) * 0.08;
     if (Math.abs(target - p) < 0.00002) p = target;
     journey.setProgress(p);
+    updateOverlay(p);
     journey.frame(clock.getElapsedTime());
     stage.render();
     if (first) { first = false; loader.classList.add('done'); }
