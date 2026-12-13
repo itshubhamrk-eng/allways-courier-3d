@@ -2,5 +2,7 @@
 import doorstep from './doorstep.js';
 import city from './city.js';
 import hub from './hub.js';
+import highway from './highway.js';
+import rail from './rail.js';
 
-export const scenes = [doorstep, city, hub];
+export const scenes = [doorstep, city, hub, highway, rail];
