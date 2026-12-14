@@ -22,7 +22,8 @@ img { display: block; max-width: 100%; }
 .util .wrap { display: flex; justify-content: space-between; gap: 20px; }
 .nav { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; gap: 26px; padding-top: 14px; padding-bottom: 14px; }
-.logo { font-weight: 800; font-size: 24px; letter-spacing: 1px; margin-right: auto; }
+.logo { font-weight: 800; font-size: 24px; letter-spacing: 1px; margin-right: auto; display: flex; align-items: center; gap: 10px; }
+.mark { width: 1.6em; height: 1.6em; flex: none; fill: currentColor; } .mark .go { fill: var(--brand); }
 .links { display: flex; gap: 30px; font-weight: 600; font-size: 15.5px; }
 .links a { padding: 6px 0; border-bottom: 2.5px solid transparent; } .links a:hover { color: var(--brand); } .links a[aria-current="page"] { border-color: var(--brand); }
 .menu-button { display: none; flex-direction: column; justify-content: center; gap: 4px; width: 44px; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer; }
@@ -106,7 +107,7 @@ h2 { font-size: clamp(27px, 3.2vw, 38px); font-weight: 800; line-height: 1.15; }
 /* footer */
 .foot { background: #0f1538; color: #b3b9da; font-size: 15px; }
 .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.3fr 1fr; gap: 36px; padding-top: 56px; padding-bottom: 44px; }
-.foot .logo { color: #fff; display: block; margin-bottom: 10px; } .foot-tag { color: #ff9a73; font-weight: 700; margin-top: 8px; }
+.foot .logo { color: #fff; margin-bottom: 10px; } .foot-tag { color: #ff9a73; font-weight: 700; margin-top: 8px; }
 .foot h4 { color: #fff; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px; }
 .foot-grid a { display: block; padding: 5px 0; } .foot-grid a:hover { color: #fff; } .foot-grid p { line-height: 1.5; }
 .foot-base { border-top: 1px solid rgba(255,255,255,.12); padding: 18px 0; font-size: 13.5px; } .foot-base .wrap { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }

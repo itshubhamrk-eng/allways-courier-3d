@@ -3,13 +3,22 @@ import { openPanel, el } from './panel.js';
 import { leadForm } from './lead.js';
 import { mountMenu } from './menu.js';
 
+// Four-ways logo mark: arrows in every direction, one in the brand colour. Constant markup only.
+const ARROW = 'M0 -50 L18 -28 H7 V-9 H-7 V-28 H-18 Z';
+export function logoMark() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '-56 -56 112 112'); svg.setAttribute('class', 'mark'); svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = [0, 90, 180, 270].map((turn) => `<path d="${ARROW}" transform="rotate(${turn})"${turn === 90 ? ' class="go"' : ''}/>`).join('') + '<circle r="5" class="go"/>';
+  return svg;
+}
+
 export const waLink = (number) => `https://wa.me/${String(number).replace(/\D/g, '')}`;
 export const telLink = (number) => `tel:${String(number).replace(/[^\d+]/g, '')}`;
 export const openQuote = (theme, selected) => openPanel('Get a quote', leadForm('quote', theme.services.map((s) => s.title), selected));
 
 export function mountHeader(header, theme, current) {
-  const wrap = el('div', 'wrap'), logo = el('a', 'logo', theme.logoText), links = el('nav', 'links');
-  logo.href = 'index.html'; logo.setAttribute('aria-label', `${theme.name} home`); links.setAttribute('aria-label', 'Pages');
+  const wrap = el('div', 'wrap'), logo = el('a', 'logo'), links = el('nav', 'links');
+  logo.append(logoMark(), el('span', '', theme.logoText)); logo.href = 'index.html'; logo.setAttribute('aria-label', `${theme.name} home`); links.setAttribute('aria-label', 'Pages');
   theme.nav.forEach((item) => { const a = el('a', '', item.label); a.setAttribute('href', item.href); if (item.page === current) a.setAttribute('aria-current', 'page'); links.append(a); });
   const quote = el('button', 'btn', 'Get a quote'), menu = el('button', 'menu-button'); quote.type = menu.type = 'button';
   menu.id = 'menu-button'; menu.setAttribute('aria-label', 'Menu'); menu.setAttribute('aria-expanded', 'false'); menu.append(el('i'), el('i'), el('i'));
@@ -22,7 +31,8 @@ export function mountFooter(footer, theme) {
   const wrap = el('div', 'wrap foot-grid');
   const column = (className, title, nodes) => { const c = el('div', className); c.append(el('h4', '', title), ...nodes); return c; };
   const link = (text, href) => { const a = el('a', '', text); a.setAttribute('href', href); return a; };
-  const brand = el('div', 'foot-brand'); brand.append(el('b', 'logo', theme.logoText), el('p', '', theme.name), el('p', 'foot-tag', theme.tagline));
+  const brand = el('div', 'foot-brand'); const footLogo = el('b', 'logo'); footLogo.append(logoMark(), el('span', '', theme.logoText));
+  brand.append(footLogo, el('p', '', theme.name), el('p', 'foot-tag', theme.tagline));
   const c = theme.contact, contact = [];
   if (c.phone) contact.push(link(c.phone, telLink(c.phone)));
   if (c.email) contact.push(link(c.email, `mailto:${c.email}`));

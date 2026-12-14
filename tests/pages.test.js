@@ -101,3 +101,17 @@ test('an unknown page name falls back to home instead of a blank page', () => {
   renderPage('nope', root, theme);
   expect(ids()[0]).toBe('hero');
 });
+
+test('header and footer show the four-ways logo mark beside the name', () => {
+  const header = document.getElementById('h'), footer = document.getElementById('f'); mountHeader(header, theme, 'home'); mountFooter(footer, theme);
+  [header.querySelector('a.logo'), footer.querySelector('.foot-brand .logo')].forEach((logo) => {
+    expect(logo.querySelector('svg.mark').getAttribute('aria-hidden')).toBe('true');
+    expect(logo.querySelectorAll('svg.mark path').length).toBe(4);
+    expect(logo.textContent).toBe(theme.logoText);
+  });
+});
+
+test('every page links the logo as its browser tab icon', () => {
+  expect(existsSync(file('public/favicon.svg'))).toBe(true);
+  theme.nav.forEach((item) => expect(readFileSync(file(item.href), 'utf8')).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml">'));
+});
