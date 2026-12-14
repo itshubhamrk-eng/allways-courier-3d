@@ -10,6 +10,6 @@ export function lookupTracking(input) {
   if (!awb) return { ok: false, reason: 'empty', suggestions: known() };
   if (!Object.hasOwn(book, awb)) return { ok: false, reason: 'unknown', suggestions: known() };
   const s = book[awb];
-  return { ok: true, awb, status: s.status, sceneId: s.sceneId, eta: s.eta, events: s.events.map((e) => ({ ...e })) };
+  return { ok: true, awb, status: s.status, eta: s.eta, events: s.events.map((e) => ({ ...e })) };
 }
 export const STATUS_LABEL = { in_transit: 'In transit', out_for_delivery: 'Out for delivery', delivered: 'Delivered' };

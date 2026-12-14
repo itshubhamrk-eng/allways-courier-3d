@@ -1,43 +1,19 @@
-# All Ways Courier and Logistics: 3D pitch site
+# All Ways Courier and Logistics: website
 
-A scroll-driven live 3D website. One glowing parcel travels door to door through nine scenes
-(doorstep, city, sorting hub, highway, rail, air, sea, network map, delivery), each showing one service.
-Below the journey: About, Services, numbers and contact forms.
+Single-page company site (Corporate Classic template): hero with tracking / quote / pickup box,
+services, coverage, about and contact.
 
-This is a pitch concept. Tracking, prices, figures and the About copy are sample data. No form sends anything.
-
-## Run
+Tracking uses three sample numbers (`AWC1001` to `AWC1003`). Forms validate but send nothing: there is no server yet.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm test         # 199 automatic checks
-npm run build    # static site in dist/, works offline, no external requests
-npm run preview
+npm run dev      # local preview
+npm test         # automatic checks
+npm run build    # static site in dist/
 ```
 
-## Try in the demo
+All company text lives in `src/theme.js`: name, colours, hero text, services, coverage, about, sample tracking.
 
-- Tracking numbers: `AWC1001` (in transit), `AWC1002` (out for delivery), `AWC1003` (delivered).
-- Get rate: any two 6-digit PIN codes and a weight up to 1000 kg. Same first three digits adds Same Day.
-- Journey rail on the right jumps to any scene. Service cards jump to their scene.
+The earlier 3D concept is kept under the git tag `v1-3d`. Template mockups are in `mockups/templates.html`.
 
-## Change the brand
-
-Everything about the client lives in `src/theme.js`: name, short logo text, colours, captions, About copy,
-services, numbers, demo tracking and rates. Nothing else names the brand or its colours.
-After changing colours or the logo, refresh the nine fallback pictures: run `npm run dev`, open the site,
-and run `await __journey.captureStills()` in the browser console. They are written to `public/stills/`.
-
-## Devices
-
-- Quality is picked per device (high, medium, low) and steps down by itself if frames run slow.
-- No WebGL, or "reduce motion" switched on: the journey is shown as nine pictures with the same text.
-- `garage.html` (dev only) shows each vehicle on its own.
-
-## Measured
-
-- Desktop (this Mac, 1280×800, high quality): 60 fps at journey positions 0.16, 0.30, 0.42 and 0.75.
-- Phone size (375×812, emulated in a desktop browser): layout and camera checked, parcel in frame for the whole journey.
-- Not tested on a real phone. Do this before the pitch if a phone will be shown.
-- Not tested: OS "reduce motion" switch and a slowed-down CPU by hand; both are covered by automatic checks only.
+Live site is the `gh-pages` branch (built `dist/` folder).

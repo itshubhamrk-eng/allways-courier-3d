@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Ways: template options</title>
+<link rel="stylesheet" href="/node_modules/@fontsource-variable/outfit/index.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #18225a; background: #e9ebf2; }
+  a { color: inherit; text-decoration: none; }
+  svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* picker */
+  .picker { position: sticky; top: 0; z-index: 50; display: flex; gap: 8px; align-items: center; padding: 10px 16px; background: #10163c; color: #fff; flex-wrap: wrap; }
+  .picker b { margin-right: 8px; font-size: 14px; }
+  .picker button { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: none; color: #fff; cursor: pointer; }
+  .picker button[aria-pressed="true"] { background: #ff5a1f; border-color: #ff5a1f; }
+  .picker span { margin-left: auto; font-size: 12px; opacity: .7; }
+  .tpl { display: none; background: #fff; max-width: 1280px; margin: 0 auto; overflow: hidden; }
+  .tpl.on { display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- A: Corporate Classic ---------- */
+  .a .util { background: #18225a; color: #cfd5f2; font-size: 13px; padding: 8px 0; }
+  .a .util .wrap, .a .nav .wrap { display: flex; align-items: center; gap: 22px; }
+  .a .util span:first-child { margin-right: auto; }
+  .a .nav { padding: 16px 0; border-bottom: 1px solid #e6e8f0; font-size: 15px; font-weight: 600; }
+  .a .logo { font-weight: 800; font-size: 22px; letter-spacing: .5px; margin-right: auto; } .a .logo i { color: #ff5a1f; font-style: normal; }
+  .a .btn { background: #ff5a1f; color: #fff; padding: 11px 20px; border-radius: 6px; font-weight: 700; display: inline-block; }
+  .a .hero { background: linear-gradient(100deg, #f3f5fb 55%, #dfe4f5 55%); padding: 64px 0; }
+  .a .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .a h1 { font-size: 46px; line-height: 1.1; letter-spacing: -.5px; } .a h1 em { color: #ff5a1f; font-style: normal; }
+  .a .hero p { margin: 16px 0 24px; font-size: 18px; line-height: 1.55; color: #4a5380; max-width: 30em; }
+  .a .trackbox { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 14px 40px rgba(24,34,90,.12); }
+  .a .tabs { display: flex; gap: 4px; margin-bottom: 12px; font-size: 14px; font-weight: 700; }
+  .a .tabs span { padding: 8px 14px; border-radius: 6px; color: #6a729c; } .a .tabs .on { background: #18225a; color: #fff; }
+  .a .row { display: flex; gap: 8px; } .a .row input { flex: 1; font: inherit; padding: 12px 14px; border: 1px solid #cfd4e6; border-radius: 6px; min-width: 0; }
+  .a .art { height: 320px; border-radius: 14px; background: #18225a; position: relative; overflow: hidden; }
+  .a .art::before { content: ""; position: absolute; inset: auto 0 0 0; height: 38%; background: #ff5a1f; clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 100%); }
+  .a .art svg { position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%); font-size: 190px; color: #fff; stroke-width: 1.1; }
+  .a section { padding: 64px 0; } .a h2 { font-size: 32px; margin-bottom: 8px; } .a .sub { color: #5a6390; margin-bottom: 30px; font-size: 17px; }
+  .a .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .a .card { border: 1px solid #e3e6f1; border-radius: 10px; padding: 24px; } .a .card svg { font-size: 34px; color: #ff5a1f; }
+  .a .card h3 { margin: 12px 0 6px; font-size: 19px; } .a .card p { color: #5a6390; line-height: 1.5; font-size: 15px; }
+  .a .stats { background: #18225a; color: #fff; } .a .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+  .a .stats b { display: block; font-size: 40px; color: #ff8a5c; } .a .stats span { font-size: 14px; opacity: .85; }
+  .a .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+  .a .about p { line-height: 1.65; color: #4a5380; margin-bottom: 12px; } .a .about ul { padding-left: 18px; line-height: 1.9; font-weight: 600; }
+  .a .box { height: 260px; border-radius: 14px; background: repeating-linear-gradient(135deg, #eef1fa 0 18px, #e3e7f5 18px 36px); display: grid; place-items: center; color: #8189b3; font-size: 14px; }
+  .a .cta { background: #ff5a1f; color: #fff; text-align: center; } .a .cta .btn { background: #18225a; margin-top: 18px; }
+  .a footer { background: #10163c; color: #aab1d6; padding: 30px 0; font-size: 14px; }
+
+  /* ---------- B: Bold Modern ---------- */
+  .b { font-family: "Outfit Variable", system-ui, sans-serif; background: #0d1233; color: #fff; }
+  .b .nav .wrap { display: flex; align-items: center; gap: 26px; padding-top: 22px; padding-bottom: 22px; font-size: 15px; }
+  .b .logo { font-weight: 800; letter-spacing: 5px; font-size: 20px; margin-right: auto; }
+  .b .pill { background: #ff5a1f; color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; display: inline-block; }
+  .b .pill.line { background: none; border: 1px solid rgba(255,255,255,.35); }
+  .b .hero { padding: 70px 0 90px; position: relative; }
+  .b .hero::after { content: ""; position: absolute; right: -160px; top: -120px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, #ff5a1f 0, rgba(255,90,31,0) 68%); opacity: .55; }
+  .b .hero .wrap { position: relative; z-index: 1; }
+  .b .tag { display: inline-block; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #ff8a5c; margin-bottom: 18px; }
+  .b h1 { font-size: 84px; line-height: .98; font-weight: 800; letter-spacing: -2px; max-width: 11em; } .b h1 em { font-style: normal; color: #ff5a1f; }
+  .b .hero p { font-size: 20px; line-height: 1.5; color: #c4c9e8; max-width: 32em; margin: 24px 0 30px; }
+  .b .track { display: flex; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 6px; max-width: 560px; }
+  .b .track input { flex: 1; background: none; border: 0; color: #fff; font: inherit; font-size: 17px; padding: 12px 20px; min-width: 0; } .b .track input::placeholder { color: #9aa1cc; }
+  .b .modes { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+  .b .modes span { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,.07); font-size: 15px; } .b .modes svg { font-size: 20px; color: #ff8a5c; }
+  .b section { padding: 80px 0; } .b h2 { font-size: 46px; font-weight: 800; letter-spacing: -1px; margin-bottom: 30px; }
+  .b .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 190px; gap: 16px; }
+  .b .cell { border-radius: 24px; padding: 24px; background: #171d4a; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+  .b .cell svg { position: absolute; right: 16px; top: 14px; font-size: 62px; color: #ff5a1f; stroke-width: 1.2; }
+  .b .cell h3 { font-size: 22px; } .b .cell p { color: #b4badf; font-size: 15px; margin-top: 4px; line-height: 1.4; }
+  .b .cell.big { grid-column: span 2; grid-row: span 2; background: #ff5a1f; } .b .cell.big svg { color: #fff; font-size: 150px; } .b .cell.big h3 { font-size: 34px; } .b .cell.big p { color: #ffe3d8; font-size: 17px; }
+  .b .cell.wide { grid-column: span 2; }
+  .b .light { background: #f4f5fb; color: #18225a; border-radius: 40px 40px 0 0; }
+  .b .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 60px; }
+  .b .nums div { background: #fff; border-radius: 24px; padding: 26px; } .b .nums b { font-size: 50px; font-weight: 800; display: block; letter-spacing: -1px; } .b .nums span { color: #5a6390; }
+  .b .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; } .b .two p { font-size: 18px; line-height: 1.65; color: #414a7a; }
+  .b .cta { background: #18225a; color: #fff; border-radius: 32px; padding: 50px; display: flex; align-items: center; gap: 24px; margin-top: 60px; } .b .cta h2 { margin: 0 auto 0 0; font-size: 38px; }
+  .b footer { background: #f4f5fb; color: #5a6390; padding: 0 0 34px; font-size: 14px; }
+
+  /* ---------- C: Clean Minimal ---------- */
+  .c { background: #fbf8f3; color: #1d2030; }
+  .c .nav .wrap { display: flex; align-items: center; gap: 30px; padding-top: 26px; padding-bottom: 26px; font-size: 15px; border-bottom: 1px solid #e4ded3; }
+  .c .logo { font-family: Georgia, "Times New Roman", serif; font-size: 24px; margin-right: auto; } .c .logo i { color: #ff5a1f; font-style: normal; }
+  .c .lnk { border-bottom: 1.5px solid #1d2030; padding-bottom: 2px; font-weight: 600; }
+  .c .hero { padding: 90px 0 70px; text-align: center; }
+  .c .eyebrow { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #9a6b4f; }
+  .c h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 68px; line-height: 1.08; letter-spacing: -1px; margin: 18px auto; max-width: 13em; } .c h1 em { color: #ff5a1f; }
+  .c .hero p { font-size: 19px; line-height: 1.6; color: #5c5f70; max-width: 34em; margin: 0 auto 30px; }
+  .c .track { display: flex; max-width: 520px; margin: 0 auto; border: 1.5px solid #1d2030; border-radius: 4px; background: #fff; }
+  .c .track input { flex: 1; border: 0; background: none; font: inherit; font-size: 16px; padding: 15px 18px; min-width: 0; }
+  .c .track a { background: #1d2030; color: #fff; padding: 15px 24px; font-weight: 600; }
+  .c .strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #e4ded3; border-bottom: 1px solid #e4ded3; margin-top: 70px; }
+  .c .strip div { padding: 28px 10px; text-align: center; border-right: 1px solid #e4ded3; } .c .strip div:last-child { border: 0; }
+  .c .strip b { font-family: Georgia, serif; font-weight: 400; font-size: 38px; display: block; } .c .strip span { font-size: 13px; color: #7a7d8c; letter-spacing: 1px; text-transform: uppercase; }
+  .c section { padding: 80px 0; } .c h2 { font-family: Georgia, serif; font-weight: 400; font-size: 40px; margin-bottom: 36px; }
+  .c .list { border-top: 1px solid #1d2030; }
+  .c .item { display: grid; grid-template-columns: 60px 1fr 1.4fr 30px; gap: 20px; align-items: center; padding: 24px 0; border-bottom: 1px solid #e4ded3; }
+  .c .item svg { font-size: 30px; color: #ff5a1f; stroke-width: 1.3; } .c .item h3 { font-size: 21px; font-weight: 600; } .c .item p { color: #5c5f70; line-height: 1.5; } .c .item span { font-size: 22px; }
+  .c .about { background: #fff; } .c .about .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
+  .c .about p { font-size: 18px; line-height: 1.75; color: #45485a; margin-bottom: 16px; }
+  .c .cta { text-align: center; } .c .cta h2 { margin-bottom: 20px; } .c .solid { background: #ff5a1f; color: #fff; padding: 15px 28px; border-radius: 4px; font-weight: 700; display: inline-block; margin: 0 6px; } .c .out { border: 1.5px solid #1d2030; padding: 13.5px 28px; border-radius: 4px; font-weight: 700; display: inline-block; margin: 0 6px; }
+  .c footer { border-top: 1px solid #e4ded3; padding: 28px 0; font-size: 14px; color: #7a7d8c; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 18px; }
+    .a .util, .a .nav a:not(.logo):not(.btn), .b .nav a:not(.logo):not(.pill), .c .nav a:not(.logo):not(.lnk), .picker span { display: none; }
+    .a .hero .wrap, .a .about .wrap, .a .grid, .b .two, .c .about .wrap { grid-template-columns: 1fr; }
+    .a .stats .wrap, .b .nums, .c .strip { grid-template-columns: 1fr 1fr; }
+    .a h1 { font-size: 34px; } .a .art { height: 200px; } .a .hero { background: #f3f5fb; padding: 40px 0; }
+    .b h1 { font-size: 48px; } .b h2 { font-size: 32px; } .b .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; } .b .cta { flex-direction: column; align-items: flex-start; padding: 30px; }
+    .c h1 { font-size: 40px; } .c .item { grid-template-columns: 40px 1fr; } .c .item p { grid-column: 2; } .c .item span { display: none; } .c .solid, .c .out { margin: 6px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="truck" viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7zM6.5 19a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6zM16.5 19a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z"/></symbol>
+  <symbol id="train" viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM4 11h16M8 14h.01M16 14h.01M8 17l-2 3M16 17l2 3"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M21 15l-8-4V5a1.5 1.5 0 0 0-3 0v6l-8 4v2l8-2v4l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4l8 2z"/></symbol>
+  <symbol id="ship" viewBox="0 0 24 24"><path d="M3 14l1.5 5h15L21 14l-9-3zM6 12.8V7h12v5.8M10 7V4h4v3M2 22c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M12 3l9 4.5v9L12 21l-9-4.5v-9zM3 7.5l9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.5"/></symbol>
+  <symbol id="house" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3zM3 20h18M7 20v-6h4v6M14 14h3v3h-3z"/></symbol>
+</svg>
+
+<div class="picker">
+  <b>All Ways: pick a template</b>
+  <button data-t="a" aria-pressed="true">A · Corporate Classic</button>
+  <button data-t="b" aria-pressed="false">B · Bold Modern</button>
+  <button data-t="c" aria-pressed="false">C · Clean Minimal</button>
+  <span>Home page only. Text and figures are samples.</span>
+</div>
+
+<!-- A -->
+<div class="tpl a on" id="a">
+  <div class="util"><div class="wrap"><span>Courier and logistics, every way it can travel</span><span>Customer care: 1800 000 000</span><span>Mon to Sat, 9 am to 8 pm</span></div></div>
+  <div class="nav"><div class="wrap"><a class="logo">ALL <i>WAYS</i></a><a>About</a><a>Services</a><a>Rates</a><a>Network</a><a>Contact</a><a class="btn">Book a pickup</a></div></div>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Courier and logistics you can <em>count on</em>.</h1>
+      <p>Door pickup, road, rail, air and sea, under one company and one tracking number.</p>
+      <div class="trackbox">
+        <div class="tabs"><span class="on">Track parcel</span><span>Get a rate</span><span>Find a branch</span></div>
+        <div class="row"><input placeholder="Enter tracking number"><a class="btn">Track</a></div>
+      </div>
+    </div>
+    <div class="art"><svg class="i"><use href="#truck"/></svg></div>
+  </div></div>
+  <section><div class="wrap">
+    <h2>Our services</h2><p class="sub">One partner for every kind of shipment.</p>
+    <div class="grid">
+      <div class="card"><svg class="i"><use href="#house"/></svg><h3>Doorstep Courier</h3><p>Pickup from your door, delivery with proof.</p></div>
+      <div class="card"><svg class="i"><use href="#truck"/></svg><h3>Surface Transport</h3><p>Part and full truck loads across the country.</p></div>
+      <div class="card"><svg class="i"><use href="#train"/></svg><h3>Rail Freight</h3><p>Heavy loads moved steadily, for less.</p></div>
+      <div class="card"><svg class="i"><use href="#plane"/></svg><h3>Air Cargo</h3><p>Express shipments that land the same morning.</p></div>
+      <div class="card"><svg class="i"><use href="#ship"/></svg><h3>Sea Freight</h3><p>Containers, customs and paperwork handled.</p></div>
+      <div class="card"><svg class="i"><use href="#box"/></svg><h3>Warehousing</h3><p>Storage, sorting and dispatch under one roof.</p></div>
+    </div>
+  </div></section>
+  <section class="stats"><div class="wrap"><div><b>19,000+</b><span>PIN codes served</span></div><div><b>220+</b><span>Countries and territories</span></div><div><b>98%</b><span>Delivered on time</span></div><div><b>12 M</b><span>Parcels a year</span></div></div></section>
+  <section class="about"><div class="wrap">
+    <div class="box">Photo: team or fleet</div>
+    <div><h2>About All Ways</h2><p>A courier collects one shipment from one door and gets it to another, quickly and with proof. Logistics is the bigger picture behind it.</p><p>All Ways brings the two together under one roof.</p><ul><li>One company, every mode</li><li>Tracked at every handover</li><li>Single point of contact</li></ul></div>
+  </div></section>
+  <section class="cta"><div class="wrap"><h2>Ready to send?</h2><p>Book a pickup in a minute or talk to our business team.</p><a class="btn">Book a pickup</a></div></section>
+  <footer><div class="wrap">© All Ways Courier and Logistics · About · Services · Rates · Contact</div></footer>
+</div>
+
+<!-- B -->
+<div class="tpl b" id="b">
+  <div class="nav"><div class="wrap"><a class="logo">ALL WAYS</a><a>About</a><a>Services</a><a>Rates</a><a>Network</a><a class="pill line">Get rate</a><a class="pill">Book pickup</a></div></div>
+  <div class="hero"><div class="wrap">
+    <span class="tag">Courier and logistics</span>
+    <h1>Every parcel. <em>Every way.</em></h1>
+    <p>Road, rail, air and sea, joined into one journey you can follow from start to finish.</p>
+    <div class="track"><input placeholder="Enter tracking number"><a class="pill">Track</a></div>
+    <div class="modes"><span><svg class="i"><use href="#truck"/></svg>Road</span><span><svg class="i"><use href="#train"/></svg>Rail</span><span><svg class="i"><use href="#plane"/></svg>Air</span><span><svg class="i"><use href="#ship"/></svg>Sea</span></div>
+  </div></div>
+  <section><div class="wrap">
+    <h2>What we move</h2>
+    <div class="bento">
+      <div class="cell big"><svg class="i"><use href="#house"/></svg><h3>Doorstep Courier</h3><p>Book in a minute. A rider is at your gate, parcel scanned and on its way.</p></div>
+      <div class="cell"><svg class="i"><use href="#truck"/></svg><h3>Surface</h3><p>Carton to full load.</p></div>
+      <div class="cell"><svg class="i"><use href="#train"/></svg><h3>Rail</h3><p>Heavy, for less.</p></div>
+      <div class="cell"><svg class="i"><use href="#plane"/></svg><h3>Air Cargo</h3><p>When it cannot wait.</p></div>
+      <div class="cell"><svg class="i"><use href="#ship"/></svg><h3>Sea Freight</h3><p>Port to door.</p></div>
+      <div class="cell wide"><svg class="i"><use href="#box"/></svg><h3>Warehousing</h3><p>Storage, sorting and dispatch under one roof.</p></div>
+      <div class="cell wide"><h3>Business accounts</h3><p>Monthly billing, bulk booking and one contact person.</p></div>
+    </div>
+  </div></section>
+  <section class="light"><div class="wrap">
+    <div class="nums"><div><b>19,000+</b><span>PIN codes served</span></div><div><b>220+</b><span>Countries</span></div><div><b>98%</b><span>On time</span></div><div><b>12 M</b><span>Parcels a year</span></div></div>
+    <div class="two"><h2>Courier moves a parcel. Logistics moves a business.</h2><p>All Ways does both, by every route there is. One roof, one tracking number, so a single envelope and a forty-foot container get the same care.</p></div>
+    <div class="cta"><h2>Ready to send?</h2><a class="pill line">Talk to sales</a><a class="pill">Book a pickup</a></div>
+  </div></section>
+  <footer><div class="wrap">© All Ways Courier and Logistics · About · Services · Rates · Contact</div></footer>
+</div>
+
+<!-- C -->
+<div class="tpl c" id="c">
+  <div class="nav"><div class="wrap"><a class="logo">All Ways<i>.</i></a><a>About</a><a>Services</a><a>Rates</a><a>Network</a><a class="lnk">Book a pickup</a></div></div>
+  <div class="hero"><div class="wrap">
+    <span class="eyebrow">Courier and logistics</span>
+    <h1>Sent with care, by <em>every</em> route there is.</h1>
+    <p>Door pickup, road, rail, air and sea. One company and one tracking number from start to finish.</p>
+    <div class="track"><input placeholder="Enter tracking number"><a>Track</a></div>
+    <div class="strip"><div><b>19,000+</b><span>PIN codes</span></div><div><b>220+</b><span>Countries</span></div><div><b>98%</b><span>On time</span></div><div><b>12 M</b><span>Parcels a year</span></div></div>
+  </div></div>
+  <section><div class="wrap">
+    <h2>Services</h2>
+    <div class="list">
+      <div class="item"><svg class="i"><use href="#house"/></svg><h3>Doorstep Courier</h3><p>Pickup from your door, delivery with proof.</p><span>→</span></div>
+      <div class="item"><svg class="i"><use href="#truck"/></svg><h3>Surface Transport</h3><p>Part and full truck loads across the country.</p><span>→</span></div>
+      <div class="item"><svg class="i"><use href="#train"/></svg><h3>Rail Freight</h3><p>Heavy loads moved steadily, for less.</p><span>→</span></div>
+      <div class="item"><svg class="i"><use href="#plane"/></svg><h3>Air Cargo</h3><p>Express shipments that land the same morning.</p><span>→</span></div>
+      <div class="item"><svg class="i"><use href="#ship"/></svg><h3>Sea Freight</h3><p>Containers, customs and paperwork handled.</p><span>→</span></div>
+      <div class="item"><svg class="i"><use href="#box"/></svg><h3>Warehousing</h3><p>Storage, sorting and dispatch under one roof.</p><span>→</span></div>
+    </div>
+  </div></section>
+  <section class="about"><div class="wrap">
+    <h2>About us</h2>
+    <div><p>A courier collects one shipment from one door and gets it to another, quickly and with proof. Logistics is the bigger picture behind it: storing goods, planning routes and keeping every handover on record.</p><p>All Ways brings the two together under one roof.</p></div>
+  </div></section>
+  <section class="cta"><div class="wrap"><h2>Ready to send?</h2><a class="solid">Book a pickup</a><a class="out">Talk to sales</a></div></section>
+  <footer><div class="wrap">© All Ways Courier and Logistics · About · Services · Rates · Contact</div></footer>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.picker button');
+  const show = (t) => { buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === t)); document.querySelectorAll('.tpl').forEach((n) => n.classList.toggle('on', n.id === t)); scrollTo(0, 0); history.replaceState(null, '', '#' + t); };
+  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.t)));
+  if (['a', 'b', 'c'].includes(location.hash.slice(1))) show(location.hash.slice(1));
+</script>
+</body>
+</html>

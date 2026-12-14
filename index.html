@@ -3,37 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Surface transport, modern trade delivery, air cargo, manpower supply and 3PL logistics across Maharashtra.">
 <title>Courier and logistics</title>
 </head>
-<body>
-<div id="loader" aria-hidden="true"><div class="loader-logo" data-logo></div><div class="loader-line"><i></i></div></div>
-
-<header class="topbar">
+<body id="top">
+<div class="util"><div class="wrap"><span data-tagline></span><span data-strip></span></div></div>
+<header class="nav"><div class="wrap">
   <a class="logo" href="#top" data-logo aria-label="Home"></a>
   <nav class="links" aria-label="Sections">
-    <a href="#about">About</a><a href="#services">Services</a><a href="#rates" data-open-rate>Rates</a><a href="#numbers">Network</a><a href="#contact">Business</a>
+    <a href="#services">Services</a><a href="#coverage">Coverage</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
-  <form class="track" id="track-form" role="search">
-    <label class="sr" for="track-input">Tracking number</label>
-    <input id="track-input" name="awb" placeholder="Track: try AWC1001" autocomplete="off" maxlength="40">
-    <button type="submit">Track</button>
-  </form>
-  <button class="ghost" id="rate-button" type="button">Get rate</button>
-  <button class="ghost menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-</header>
-<div class="progress" id="progress" aria-hidden="true"><i></i></div>
-
-<main id="top">
-  <section id="journey" aria-label="How a parcel travels with us">
-    <div id="viewport">
-      <canvas id="scene" aria-hidden="true"></canvas>
-      <div id="captions"></div>
-      <nav id="rail" aria-label="Journey steps"></nav>
-      <div id="hint">Scroll to follow the parcel ↓</div>
-    </div>
-  </section>
-  <section id="closing"></section>
-</main>
+  <button class="btn" id="pickup-button" type="button">Book a pickup</button>
+  <button class="menu-button" id="menu-button" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+<main id="home"></main>
 <div id="panel-root"></div>
 <script type="module" src="/src/main.js"></script>
 </body>

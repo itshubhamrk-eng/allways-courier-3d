@@ -1,6 +1,5 @@
 import { openPanel, closePanel } from '../src/ui/panel.js';
 import { mountTrack } from '../src/ui/track.js';
-import { mountRate } from '../src/ui/rate.js';
 
 beforeEach(() => { document.body.innerHTML = '<button id="opener">open</button><form id="f"><input id="i"><button type="submit">Track</button></form><button id="rate">Get rate</button><div id="panel-root"></div>'; });
 afterEach(() => closePanel());
@@ -27,26 +26,15 @@ test('clicking the backdrop closes, clicking inside does not', () => {
 });
 test('tracking: typed markup is shown as text, never as HTML', () => {
   const form = document.getElementById('f'), input = document.getElementById('i');
-  mountTrack(form, input, () => {});
+  mountTrack(form, input);
   input.value = '<b>zz</b>'; submit(form);
   expect(dialog().textContent).toContain('<b>zz</b>'); expect(dialog().querySelector('b')).toBeNull();
   expect(dialog().textContent).toContain('AWC1001');
 });
-test('tracking: a demo number shows status, timeline and a jump to its scene', () => {
-  const form = document.getElementById('f'), input = document.getElementById('i'); const jumps = [];
-  mountTrack(form, input, (id) => jumps.push(id));
+test('tracking: a demo number shows status and timeline', () => {
+  const form = document.getElementById('f'), input = document.getElementById('i');
+  mountTrack(form, input);
   input.value = 'awc1001'; submit(form);
   expect(dialog().textContent).toContain('In transit'); expect(dialog().textContent).toContain('Demo data');
   expect(dialog().querySelectorAll('.timeline li').length).toBe(4);
-  [...dialog().querySelectorAll('button')].find((b) => b.textContent.includes('See it on the journey')).click();
-  expect(jumps).toEqual(['highway']); expect(dialog()).toBeNull();
-});
-test('rate: bad input shows field errors, good input shows prices', () => {
-  mountRate(document.getElementById('rate')); document.getElementById('rate').click();
-  const form = dialog().querySelector('form'); const [from, to, weight] = form.querySelectorAll('input');
-  submit(form);
-  expect(dialog().querySelectorAll('.field-error:not(:empty)').length).toBe(3); expect(dialog().querySelector('.quotes')).toBeNull();
-  from.value = '411001'; to.value = '110001'; weight.value = '2.3'; submit(form);
-  expect(dialog().querySelectorAll('.field-error:not(:empty)').length).toBe(0);
-  expect(dialog().querySelectorAll('.quotes li').length).toBe(3); expect(dialog().querySelector('.quotes').textContent).toContain('₹');
 });
