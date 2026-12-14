@@ -59,7 +59,7 @@ export const theme = {
       { label: 'Supply Chain Management', text: 'Integrated logistics planning and operational management.' },
     ] },
   ],
-  // Facts taken from the service list above. No invented figures.
+  // Facts taken from the service list. No invented figures.
   coverage: [
     { value: 'Pune and Ahmednagar', label: 'Daily local and last mile delivery' },
     { value: 'All Maharashtra', label: 'PTL, FTL and LTL by road' },
@@ -68,11 +68,45 @@ export const theme = {
   ],
   // The client's commitment statement.
   about: {
-    title: 'Our commitment',
-    lead: 'Integrity. Reliability. Trust.',
+    title: 'About All Ways',
+    lead: 'Your trusted partner in logistics, cargo and supply chain management.',
     body: 'At All Ways Logistics & Cargo we are committed to delivering reliable, efficient and scalable logistics solutions through a strong transportation network, professional manpower and customer-focused operations.',
-    points: ['Integrity', 'Reliability', 'Trust'],
   },
+  // Titles come from the client's tagline and commitment statement; the one-line explanations are draft copy.
+  whyUs: [
+    { title: 'Integrity', text: 'Straight dealing on rates, timelines and paperwork.' },
+    { title: 'Reliability', text: 'Scheduled services that run every day.' },
+    { title: 'Trust', text: 'Your cargo handled as carefully as our own.' },
+    { title: 'Strong transportation network', text: 'Surface routes across Maharashtra and air cargo beyond.' },
+    { title: 'Professional manpower', text: 'Trained delivery, warehouse and operations staff.' },
+    { title: 'Customer-focused operations', text: 'One point of contact from enquiry to delivery.' },
+  ],
+  // Draft copy: a generic description of how an enquiry becomes a delivery. Confirm with the client.
+  steps: [
+    { title: 'Tell us what you need', text: 'Share your cargo, route and timeline.' },
+    { title: 'We plan and quote', text: 'The right service and vehicle, with a clear price.' },
+    { title: 'Pickup and movement', text: 'We collect and move your shipment as scheduled.' },
+    { title: 'Delivered', text: 'Delivery completed and confirmed to you.' },
+  ],
+  nav: [
+    { label: 'Home', href: 'index.html', page: 'home' },
+    { label: 'About', href: 'about.html', page: 'about' },
+    { label: 'Services', href: 'services.html', page: 'services' },
+    { label: 'Contact', href: 'contact.html', page: 'contact' },
+  ],
+  // Free-licence stock photos (Unsplash). Replace with the client's own pictures when available.
+  photos: {
+    hero: { src: 'photos/hero.jpg', alt: 'Cargo truck on a highway at sunset' },
+    surface: { src: 'photos/surface.jpg', alt: 'White trailer truck on a country road' },
+    'modern-trade': { src: 'photos/modern-trade.jpg', alt: 'Delivery van on a tree-lined road' },
+    air: { src: 'photos/air.jpg', alt: 'Aircraft in flight seen from above' },
+    manpower: { src: 'photos/manpower.jpg', alt: 'Workers walking through a warehouse aisle' },
+    contract: { src: 'photos/contract.jpg', alt: 'Warehouse with tall storage racks' },
+    about: { src: 'photos/about.jpg', alt: 'Row of parked cargo trucks' },
+    contact: { src: 'photos/contact.jpg', alt: 'Forklift operator moving a pallet' },
+  },
+  // Fill these in when the client sends them. Blank values are simply not shown.
+  contact: { phone: '', email: '', address: '', whatsapp: '' },
 };
 
 /** Push the brand into CSS variables and the page title. */
