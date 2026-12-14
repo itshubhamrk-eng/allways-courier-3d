@@ -65,7 +65,9 @@ function builder(root, theme) {
         sv.items.forEach((item) => { const li = el('li'); li.append(el('b', '', item.label)); if (item.text) li.append(`: ${item.text}`); ul.append(li); });
         const quote = el('button', 'btn', 'Get a quote'); quote.type = 'button'; quote.addEventListener('click', () => openQuote(theme, sv.title));
         head.append(icon(sv.icon), el('span', 'num', String(i + 1).padStart(2, '0')));
-        text.append(head, el('h3', '', sv.title), el('p', 'intro', sv.text), ul, quote);
+        text.append(head, el('h3', '', sv.title), el('p', 'intro', sv.text));
+        if (sv.slogan) text.append(el('p', 'slogan', sv.slogan));
+        text.append(ul, quote);
         row.append(photo(theme, sv.id), text); w.append(row);
       });
     },

@@ -58,6 +58,11 @@ export const theme = {
       { label: 'Dedicated Logistics Operations', text: 'Customized logistics solutions under long-term business contracts.' },
       { label: 'Supply Chain Management', text: 'Integrated logistics planning and operational management.' },
     ] },
+    { id: 'vehicles', short: 'Vehicles', icon: 'truck', title: 'Contract-Based Vehicle Placement Services', text: 'ALL WAYS LOGISTICS & CARGO SERVICES offers dedicated commercial vehicles on monthly and long-term contracts for transportation, distribution and logistics operations.', slogan: 'Dedicated Vehicles. Flexible Contracts. Reliable Logistics.', items: [
+      { label: 'Vehicle Options', text: 'Three-Wheelers, Tata Ace, Pickup, 14–17 Ft, 19–22 Ft Containers.' },
+      { label: 'Flexible Packages', text: 'Monthly Rental, Vehicle with Driver, Vehicle + Driver + Fuel, Fixed Route and Per-KM Contracts.' },
+      { label: 'Serving', text: 'Retail, E-commerce, Warehousing, Manufacturing and FMCG sectors.' },
+    ] },
   ],
   // Facts taken from the service list. No invented figures.
   coverage: [
@@ -102,11 +107,12 @@ export const theme = {
     air: { src: 'photos/air.jpg', alt: 'Aircraft in flight seen from above' },
     manpower: { src: 'photos/manpower.jpg', alt: 'Workers walking through a warehouse aisle' },
     contract: { src: 'photos/contract.jpg', alt: 'Warehouse with tall storage racks' },
+    vehicles: { src: 'photos/vehicles.jpg', alt: 'Row of white commercial vans parked in a fleet yard' },
     about: { src: 'photos/about.jpg', alt: 'Row of parked cargo trucks' },
     contact: { src: 'photos/contact.jpg', alt: 'Forklift operator moving a pallet' },
   },
   // Fill these in when the client sends them. Blank values are simply not shown.
-  contact: { phone: '', email: '', address: '', whatsapp: '' },
+  contact: { phone: '+91 85297 18529', email: 'info@allwayslac.in', address: 'Fursungi, Pune, Maharashtra', whatsapp: '' },
 };
 
 /** Push the brand into CSS variables and the page title. */

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { renderPage, PAGES } from '../src/pages.js';
-import { mountHeader, mountFooter } from '../src/ui/layout.js';
+import { mountHeader, mountFooter, fillUtil } from '../src/ui/layout.js';
 import { closePanel } from '../src/ui/panel.js';
 import { theme } from '../src/theme.js';
 
@@ -10,6 +10,7 @@ let root;
 beforeEach(() => { document.body.innerHTML = '<header id="h"></header><main id="page"></main><footer id="f"></footer><div id="panel-root"></div>'; root = document.getElementById('page'); });
 afterEach(() => closePanel());
 const ids = () => [...root.children].map((s) => s.id);
+const blank = { ...theme, contact: { phone: '', email: '', address: '', whatsapp: '' } };
 const filled = { ...theme, contact: { phone: '+91 98765 43210', email: 'hello@example.com', address: '12 Main Road, Pune', whatsapp: '919876543210' } };
 
 test('four pages, each with its own html file that names its page and loads the script', () => {
@@ -76,7 +77,7 @@ test('how-we-work shows numbered steps', () => {
 });
 
 test('contact page: enquiry form always; phone, email, WhatsApp and address only once they are known', () => {
-  renderPage('contact', root, theme);
+  renderPage('contact', root, blank);
   expect(root.querySelector('form select[name="service"]')).not.toBeNull();
   expect(root.querySelectorAll('a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"]').length).toBe(0);
   expect(root.querySelector('.details').textContent).toContain('will be added');
@@ -114,4 +115,33 @@ test('header and footer show the four-ways logo mark beside the name', () => {
 test('every page links the logo as its browser tab icon', () => {
   expect(existsSync(file('public/favicon.svg'))).toBe(true);
   theme.nav.forEach((item) => expect(readFileSync(file(item.href), 'utf8')).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml">'));
+});
+
+test('contract vehicle placement is the sixth service, in the client wording, on home and services pages', () => {
+  const v = theme.services.find((s) => s.id === 'vehicles');
+  expect(theme.services.indexOf(v)).toBe(5);
+  expect(v.title).toBe('Contract-Based Vehicle Placement Services');
+  expect(v.items.map((i) => i.label)).toEqual(['Vehicle Options', 'Flexible Packages', 'Serving']);
+  expect(v.items[0].text).toBe('Three-Wheelers, Tata Ace, Pickup, 14–17 Ft, 19–22 Ft Containers.');
+  renderPage('services', root, theme);
+  const row = root.querySelector('#service-vehicles');
+  expect(row.querySelector('.slogan').textContent).toBe('Dedicated Vehicles. Flexible Contracts. Reliable Logistics.');
+  expect(row.querySelector('img').getAttribute('alt')).toBe(theme.photos.vehicles.alt);
+  root.replaceChildren(); renderPage('home', root, theme);
+  expect(root.querySelectorAll('#services .card').length).toBe(6);
+});
+
+test('client contact details are filled in and shown on the contact page and footer', () => {
+  expect(theme.contact).toMatchObject({ phone: '+91 85297 18529', email: 'info@allwayslac.in', address: 'Fursungi, Pune, Maharashtra' });
+  renderPage('contact', root, theme);
+  expect(root.querySelector('.details a[href^="tel:"]').getAttribute('href')).toBe('tel:+918529718529');
+  expect(root.querySelector('.details a[href^="mailto:"]').getAttribute('href')).toBe('mailto:info@allwayslac.in');
+  expect(root.querySelector('.details').textContent).not.toContain('will be added');
+});
+
+test('top strip shows phone and email as links once known', () => {
+  const strip = document.createElement('span'); fillUtil(strip, theme);
+  expect([...strip.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['tel:+918529718529', 'mailto:info@allwayslac.in']);
+  const empty = document.createElement('span'); fillUtil(empty, { ...theme, contact: { phone: '', email: '', address: '', whatsapp: '' } });
+  expect(empty.textContent).toBe(theme.tagline);
 });

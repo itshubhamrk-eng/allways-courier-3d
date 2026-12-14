@@ -2,7 +2,7 @@ import '@fontsource-variable/outfit';
 import './styles.css';
 import { theme, applyTheme } from './theme.js';
 import { renderPage, reveal, PAGES } from './pages.js';
-import { mountHeader, mountFooter } from './ui/layout.js';
+import { mountHeader, mountFooter, fillUtil } from './ui/layout.js';
 
 const page = PAGES.includes(document.body.dataset.page) ? document.body.dataset.page : 'home';
 const root = document.getElementById('page');
@@ -10,7 +10,7 @@ applyTheme(theme, document.documentElement);
 const label = theme.nav.find((n) => n.page === page)?.label;
 if (page !== 'home' && label) document.title = `${label} · ${theme.name}`;
 document.querySelectorAll('[data-strip]').forEach((n) => { n.textContent = theme.hero.strip; });
-document.querySelectorAll('[data-tagline]').forEach((n) => { n.textContent = theme.tagline; });
+document.querySelectorAll('[data-tagline]').forEach((n) => fillUtil(n, theme));
 mountHeader(document.getElementById('site-header'), theme, page);
 renderPage(page, root, theme);
 mountFooter(document.getElementById('site-footer'), theme);

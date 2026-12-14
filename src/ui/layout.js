@@ -16,6 +16,15 @@ export const waLink = (number) => `https://wa.me/${String(number).replace(/\D/g,
 export const telLink = (number) => `tel:${String(number).replace(/[^\d+]/g, '')}`;
 export const openQuote = (theme, selected) => openPanel('Get a quote', leadForm('quote', theme.services.map((s) => s.title), selected));
 
+/** Top strip: phone and email as links when known, otherwise the tagline. */
+export function fillUtil(node, theme) {
+  const { phone, email } = theme.contact;
+  if (!phone && !email) { node.textContent = theme.tagline; return; }
+  node.replaceChildren();
+  if (phone) { const a = el('a', '', `Call ${phone}`); a.href = telLink(phone); node.append(a); }
+  if (email) { const a = el('a', '', email); a.href = `mailto:${email}`; node.append(a); }
+}
+
 export function mountHeader(header, theme, current) {
   const wrap = el('div', 'wrap'), logo = el('a', 'logo'), links = el('nav', 'links');
   logo.append(logoMark(), el('span', '', theme.logoText)); logo.href = 'index.html'; logo.setAttribute('aria-label', `${theme.name} home`); links.setAttribute('aria-label', 'Pages');
