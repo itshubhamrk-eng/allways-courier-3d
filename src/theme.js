@@ -101,15 +101,15 @@ export const theme = {
   ],
   // Free-licence stock photos (Unsplash). Replace with the client's own pictures when available.
   photos: {
-    hero: { src: 'photos/hero.jpg', alt: 'Cargo truck on a highway at sunset' },
-    surface: { src: 'photos/surface.jpg', alt: 'White trailer truck on a country road' },
-    'modern-trade': { src: 'photos/modern-trade.jpg', alt: 'Delivery van on a tree-lined road' },
+    hero: { src: 'photos/hero.jpg', alt: 'Small pickup truck on a road beside green fields' },
+    surface: { src: 'photos/surface.jpg', alt: 'Cargo trucks on a ghat road in Maharashtra' },
+    'modern-trade': { src: 'photos/modern-trade.jpg', alt: 'Small delivery truck beside stacked crates of goods' },
     air: { src: 'photos/air.jpg', alt: 'Aircraft in flight seen from above' },
-    manpower: { src: 'photos/manpower.jpg', alt: 'Workers walking through a warehouse aisle' },
-    contract: { src: 'photos/contract.jpg', alt: 'Warehouse with tall storage racks' },
-    vehicles: { src: 'photos/vehicles.jpg', alt: 'Row of white commercial vans parked in a fleet yard' },
-    about: { src: 'photos/about.jpg', alt: 'Row of parked cargo trucks' },
-    contact: { src: 'photos/contact.jpg', alt: 'Forklift operator moving a pallet' },
+    manpower: { src: 'photos/manpower.jpg', alt: 'Worker at a goods loading point' },
+    contract: { src: 'photos/contract.jpg', alt: 'Parcels and cartons stacked for dispatch' },
+    vehicles: { src: 'photos/vehicles.jpg', alt: 'Three-wheeler and pickup truck parked on a street' },
+    about: { src: 'photos/about.jpg', alt: 'Van loaded with parcels for delivery' },
+    contact: { src: 'photos/contact.jpg', alt: 'Parcel being handed over to a customer' },
   },
   // Fill these in when the client sends them. Blank values are simply not shown.
   contact: { phone: '+91 85297 18529', email: 'info@allwayslac.in', address: 'Fursungi, Pune, Maharashtra', whatsapp: '' },
