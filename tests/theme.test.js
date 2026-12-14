@@ -1,7 +1,8 @@
 import { theme, applyTheme } from '../src/theme.js';
 
 test('brand values', () => {
-  expect(theme.name).toBe('All Ways Logistics & Cargo Services');
+  expect(theme.name).toBe('All Ways Logistics & Courier');
+  expect(JSON.stringify(theme)).not.toMatch(/cargo services|logistics ?& ?cargo/i);
   expect(theme.tagline).toBe('Integrity. Reliability. Trust.');
   expect(theme.logoText).toBe('ALL WAYS');
   expect(theme.colors.brand).toBe('#ff5a1f');

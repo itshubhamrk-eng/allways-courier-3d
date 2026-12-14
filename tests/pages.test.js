@@ -19,6 +19,8 @@ test('four pages, each with its own html file that names its page and loads the 
     const html = readFileSync(file(item.href), 'utf8');
     expect(html).toContain(`data-page="${item.page}"`);
     expect(html).toContain('src="/src/main.js"');
+    expect(html).toContain('All Ways Logistics &amp; Courier');
+    expect(html).not.toMatch(/Cargo Services/);
   });
   expect(theme.nav.map((n) => n.href)).toEqual(['index.html', 'about.html', 'services.html', 'contact.html']);
 });

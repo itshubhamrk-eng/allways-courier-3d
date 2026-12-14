@@ -1,6 +1,6 @@
 // The only file that knows the brand. Swap the client in here: name, colours, copy and services.
 export const theme = {
-  name: 'All Ways Logistics & Cargo Services',
+  name: 'All Ways Logistics & Courier',
   logoText: 'ALL WAYS',
   logoSub: 'Logistics & Courier',
   tagline: 'Integrity. Reliability. Trust.',
@@ -59,7 +59,7 @@ export const theme = {
       { label: 'Dedicated Logistics Operations', text: 'Customized logistics solutions under long-term business contracts.' },
       { label: 'Supply Chain Management', text: 'Integrated logistics planning and operational management.' },
     ] },
-    { id: 'vehicles', short: 'Vehicles', icon: 'truck', title: 'Contract-Based Vehicle Placement Services', text: 'ALL WAYS LOGISTICS & CARGO SERVICES offers dedicated commercial vehicles on monthly and long-term contracts for transportation, distribution and logistics operations.', slogan: 'Dedicated Vehicles. Flexible Contracts. Reliable Logistics.', items: [
+    { id: 'vehicles', short: 'Vehicles', icon: 'truck', title: 'Contract-Based Vehicle Placement Services', text: 'ALL WAYS LOGISTICS & COURIER offers dedicated commercial vehicles on monthly and long-term contracts for transportation, distribution and logistics operations.', slogan: 'Dedicated Vehicles. Flexible Contracts. Reliable Logistics.', items: [
       { label: 'Vehicle Options', text: 'Three-Wheelers, Tata Ace, Pickup, 14–17 Ft, 19–22 Ft Containers.' },
       { label: 'Flexible Packages', text: 'Monthly Rental, Vehicle with Driver, Vehicle + Driver + Fuel, Fixed Route and Per-KM Contracts.' },
       { label: 'Serving', text: 'Retail, E-commerce, Warehousing, Manufacturing and FMCG sectors.' },
@@ -76,7 +76,7 @@ export const theme = {
   about: {
     title: 'About All Ways',
     lead: 'Your trusted partner in logistics, cargo and supply chain management.',
-    body: 'At All Ways Logistics & Cargo we are committed to delivering reliable, efficient and scalable logistics solutions through a strong transportation network, professional manpower and customer-focused operations.',
+    body: 'At All Ways Logistics & Courier we are committed to delivering reliable, efficient and scalable logistics solutions through a strong transportation network, professional manpower and customer-focused operations.',
   },
   // Titles come from the client's tagline and commitment statement; the one-line explanations are draft copy.
   whyUs: [
