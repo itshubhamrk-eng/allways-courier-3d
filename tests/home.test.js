@@ -14,7 +14,7 @@ const visiblePanels = () => [...root.querySelectorAll('[role="tabpanel"]')].filt
 test('one service card per service, listing every item the client offers under it', () => {
   const cards = [...root.querySelectorAll('#services .service')];
   expect(cards.map((c) => c.querySelector('h3').textContent)).toEqual(theme.services.map((s) => s.title));
-  cards.forEach((card, i) => expect([...card.querySelectorAll('li')].map((li) => li.textContent)).toEqual(theme.services[i].items));
+  cards.forEach((card, i) => expect([...card.querySelectorAll('li')].map((li) => li.textContent)).toEqual(theme.services[i].items.map((item) => (item.text ? `${item.label}: ${item.text}` : item.label))));
 });
 
 test('every link in the top bar points at a section that exists', () => {
@@ -63,4 +63,10 @@ test('service cards are numbered 01 to 05 and the section carries the client hea
   expect([...root.querySelectorAll('#services .service .num')].map((n) => n.textContent)).toEqual(['01', '02', '03', '04', '05']);
   expect(root.querySelector('#services .sub').textContent).toBe(theme.servicesSub);
   expect(root.querySelector('footer').textContent).toContain(theme.tagline);
+});
+
+test('service cards show the client intro line, and the commitment section its three words', () => {
+  expect([...root.querySelectorAll('#services .service .intro')].map((p) => p.textContent)).toEqual(theme.services.map((s) => s.text));
+  expect(root.querySelector('#services .lede').textContent).toBe(theme.servicesIntro);
+  expect([...root.querySelectorAll('#about .points li')].map((li) => li.textContent)).toEqual(['Integrity', 'Reliability', 'Trust']);
 });

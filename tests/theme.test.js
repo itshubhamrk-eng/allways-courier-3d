@@ -8,10 +8,11 @@ test('brand values', () => {
   expect(theme.colors.ink).toBe('#18225a');
 });
 test('the five service lines the client gave, each with its items', () => {
-  expect(theme.services.map((s) => s.title)).toEqual(['Surface Logistics', 'Modern Trade Logistics', 'Air Cargo Services', 'Manpower Supply', '3PL & Contract Logistics']);
-  expect(theme.services.map((s) => s.items.length)).toEqual([5, 4, 3, 11, 4]);
+  expect(theme.services.map((s) => s.title)).toEqual(['Surface Logistics', 'Modern Trade & Appointment Delivery', 'Air Cargo Logistics', 'Manpower Supply Solutions', '3PL & Contract Logistics']);
+  expect(theme.services.map((s) => s.items.length)).toEqual([5, 6, 3, 11, 7]);
   expect(new Set(theme.services.map((s) => s.id)).size).toBe(5);
-  theme.services.forEach((s) => { expect(s.text).toBeTruthy(); s.items.forEach((i) => expect(i.trim()).toBe(i)); });
+  theme.services.forEach((s) => { expect(s.text).toBeTruthy(); s.items.forEach((i) => { expect(i.label).toBeTruthy(); expect(i.label.trim()).toBe(i.label); }); });
+  expect(theme.services.filter((s) => s.items.every((i) => i.text)).map((s) => s.id)).toEqual(['surface', 'modern-trade', 'air', 'contract']);
 });
 test('the manpower count shown in coverage matches the list', () => {
   const roles = theme.services.find((s) => s.id === 'manpower').items.length;

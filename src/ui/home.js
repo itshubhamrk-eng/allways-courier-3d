@@ -61,13 +61,14 @@ export function mountHome(root, theme) {
   heroText.append(h1, el('p', 'hero-text', theme.hero.text), actionBox(theme)); hero.append(heroText, art);
 
   const services = section('services', 'band');
-  services.append(el('h2', '', 'Our services'), el('p', 'sub', theme.servicesSub));
+  services.append(el('h2', '', 'Our services'), el('p', 'sub', theme.servicesSub), el('p', 'lede', theme.servicesIntro));
   const grid = el('div', 'grid');
   theme.services.forEach((s, i) => {
     const card = el('article', 'service'), ul = el('ul'); card.id = `service-${s.id}`;
-    s.items.forEach((item) => ul.append(el('li', '', item)));
+    s.items.forEach((item) => { const li = el('li'); li.append(el('b', '', item.label)); if (item.text) li.append(`: ${item.text}`); ul.append(li); });
     const head = el('div', 'service-head'); head.append(icon(s.icon), el('span', 'num', String(i + 1).padStart(2, '0')));
-    card.append(head, el('h3', '', s.title), el('p', '', s.text), ul); grid.append(card);
+    const side = el('div', 'service-side'); side.append(head, el('h3', '', s.title), el('p', 'intro', s.text));
+    card.append(side, ul); grid.append(card);
   });
   services.append(grid);
 
