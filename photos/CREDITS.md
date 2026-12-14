@@ -13,3 +13,4 @@ Placeholders until the client supplies their own pictures.
 | contract.jpg | photo-1644079446600-219068676743 |
 | about.jpg | photo-1565793298595-6a879b1d9492 |
 | contact.jpg | photo-1532635026-d12867005472 |
+| vehicles.jpg | photo-1587813369290-091c9d432daf |
