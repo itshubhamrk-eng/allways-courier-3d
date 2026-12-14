@@ -22,6 +22,7 @@ const saveStills = () => ({
 });
 
 export default defineConfig({
+  base: './', // relative paths, so the build works at a domain root or under a sub-path such as GitHub Pages
   plugins: [saveStills()],
   build: { rollupOptions: { input: { main: resolve(__dirname, 'index.html'), garage: resolve(__dirname, 'garage.html') } } },
   test: { environment: 'jsdom', globals: true },
