@@ -108,7 +108,8 @@ test('header and footer show the four-ways logo mark beside the name', () => {
   [header.querySelector('a.logo'), footer.querySelector('.foot-brand .logo')].forEach((logo) => {
     expect(logo.querySelector('svg.mark').getAttribute('aria-hidden')).toBe('true');
     expect(logo.querySelectorAll('svg.mark path').length).toBe(4);
-    expect(logo.textContent).toBe(theme.logoText);
+    expect(logo.querySelector('.logo-name').textContent).toBe(theme.logoText);
+    expect(logo.querySelector('.logo-sub').textContent).toBe('Logistics & Courier');
   });
 });
 

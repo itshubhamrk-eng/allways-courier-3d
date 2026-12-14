@@ -2,6 +2,7 @@
 export const theme = {
   name: 'All Ways Logistics & Cargo Services',
   logoText: 'ALL WAYS',
+  logoSub: 'Logistics & Courier',
   tagline: 'Integrity. Reliability. Trust.',
   colors: { brand: '#ff5a1f', ink: '#18225a', paper: '#ffffff', ok: '#22c55e' },
   // Headline, intro and service names are the client's own copy.
