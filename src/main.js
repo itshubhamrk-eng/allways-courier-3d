@@ -13,6 +13,7 @@ import { SCENES, progressOf } from './core/timeline.js';
 import { mountCaptions } from './ui/captions.js';
 import { mountClosing } from './ui/closing.js';
 import { openPanel } from './ui/panel.js';
+import { mountMenu } from './ui/menu.js';
 import { rateForm } from './ui/rate.js';
 import { mountTrack } from './ui/track.js';
 import { mountRate } from './ui/rate.js';
@@ -57,6 +58,7 @@ mountClosing(document.getElementById('closing'), theme, { onJump: (id) => jumpTo
 const topbar = document.querySelector('.topbar');
 const solidBar = () => topbar.classList.toggle('solid', journeyEl.getBoundingClientRect().bottom < 70);
 addEventListener('scroll', solidBar, { passive: true }); solidBar();
+mountMenu(document.getElementById('menu-button'), document.querySelector('.topbar .links'), { onRate: () => openPanel('Get a rate', rateForm()) });
 document.querySelectorAll('[data-open-rate]').forEach((link) => link.addEventListener('click', (e) => { e.preventDefault(); openPanel('Get a rate', rateForm()); }));
 const hint = document.getElementById('hint');
 function updateOverlay(p) {

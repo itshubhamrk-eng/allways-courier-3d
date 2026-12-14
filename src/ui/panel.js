@@ -6,16 +6,17 @@ export { el };
 
 export function closePanel() {
   if (!open) return;
-  const { backdrop, onKey, returnTo } = open; open = null;
+  const { backdrop, onKey, returnTo, onClose } = open; open = null;
   document.removeEventListener('keydown', onKey, true);
   backdrop.remove();
   document.documentElement.classList.remove('panel-open');
   if (returnTo && document.contains(returnTo)) returnTo.focus();
+  onClose?.();
 }
 
-export function openPanel(title, content) {
+export function openPanel(title, content, { onClose } = {}) {
   const returnTo = open ? open.returnTo : document.activeElement;
-  if (open) { const keep = open; open = null; document.removeEventListener('keydown', keep.onKey, true); keep.backdrop.remove(); }
+  if (open) { const keep = open; open = null; document.removeEventListener('keydown', keep.onKey, true); keep.backdrop.remove(); keep.onClose?.(); }
   const root = document.getElementById('panel-root') ?? document.body;
   const backdrop = el('div', 'panel-backdrop'), dialog = el('div', 'panel'), head = el('div', 'panel-head'), h = el('h2', '', title), close = el('button', 'panel-close', '×');
   h.id = 'panel-title'; close.type = 'button'; close.setAttribute('aria-label', 'Close');
@@ -34,6 +35,6 @@ export function openPanel(title, content) {
   };
   document.addEventListener('keydown', onKey, true);
   document.documentElement.classList.add('panel-open');
-  open = { backdrop, onKey, returnTo };
+  open = { backdrop, onKey, returnTo, onClose };
   (dialog.querySelector('input, textarea') ?? dialog).focus();
 }
