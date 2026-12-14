@@ -61,12 +61,13 @@ export function mountHome(root, theme) {
   heroText.append(h1, el('p', 'hero-text', theme.hero.text), actionBox(theme)); hero.append(heroText, art);
 
   const services = section('services', 'band');
-  services.append(el('h2', '', 'Our services'), el('p', 'sub', 'One partner for moving goods, and for the people who move them.'));
+  services.append(el('h2', '', 'Our services'), el('p', 'sub', theme.servicesSub));
   const grid = el('div', 'grid');
-  theme.services.forEach((s) => {
+  theme.services.forEach((s, i) => {
     const card = el('article', 'service'), ul = el('ul'); card.id = `service-${s.id}`;
     s.items.forEach((item) => ul.append(el('li', '', item)));
-    card.append(icon(s.icon), el('h3', '', s.title), el('p', '', s.text), ul); grid.append(card);
+    const head = el('div', 'service-head'); head.append(icon(s.icon), el('span', 'num', String(i + 1).padStart(2, '0')));
+    card.append(head, el('h3', '', s.title), el('p', '', s.text), ul); grid.append(card);
   });
   services.append(grid);
 
@@ -86,6 +87,6 @@ export function mountHome(root, theme) {
   contact.append(el('h2', '', 'Ready to send?'), el('p', '', 'Book a pickup in a minute, or talk to our team about your business.'), row);
 
   const footer = el('footer', 'foot'), fw = el('div', 'wrap');
-  fw.append(el('b', '', theme.name), el('span', '', theme.hero.strip), el('span', 'foot-note', 'Tracking and forms on this page are samples and send nothing yet.'));
+  fw.append(el('b', '', theme.name), el('span', '', theme.tagline), el('span', 'foot-note', 'Tracking and forms on this page are samples and send nothing yet.'));
   footer.append(fw); root.append(footer);
 }

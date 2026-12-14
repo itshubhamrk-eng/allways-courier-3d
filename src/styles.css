@@ -46,8 +46,10 @@ h2 { font-size: clamp(26px, 3vw, 34px); font-weight: 800; margin-bottom: 8px; }
 .sub { color: var(--muted); font-size: 17px; margin-bottom: 30px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
 .service { border: 1px solid var(--line); border-radius: 10px; padding: 24px; background: #fff; }
+.service-head { display: flex; justify-content: space-between; align-items: flex-start; }
 .service .icon { font-size: 36px; color: var(--brand); }
-.service h3 { margin: 10px 0 4px; font-size: 20px; } .service > p { color: var(--muted); font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
+.num { font-weight: 800; font-size: 26px; color: #d5d9ea; line-height: 1; }
+.service h3 { margin: 10px 0 4px; font-size: 20px; } .service > p { color: var(--muted); font-size: 14.5px; font-weight: 600; line-height: 1.5; margin-bottom: 12px; }
 .service ul { list-style: none; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
 .service li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.45; }
 .service li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }

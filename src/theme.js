@@ -1,39 +1,44 @@
 // The only file that knows the brand. Swap the client in here: name, colours, copy, services, sample data.
 export const theme = {
-  name: 'All Ways Courier and Logistics',
+  name: 'All Ways Logistics & Cargo Services',
   logoText: 'ALL WAYS',
-  tagline: 'Surface, air, manpower and 3PL logistics across Maharashtra',
+  tagline: 'Integrity. Reliability. Trust.',
   colors: { brand: '#ff5a1f', ink: '#18225a', paper: '#ffffff', ok: '#22c55e' },
+  // Headline, intro and service names are the client's own copy.
   hero: {
-    title: 'Courier and logistics you can', highlight: 'count on',
-    text: 'Daily delivery in Pune and Ahmednagar, part and full truck loads across Maharashtra, air cargo, manpower supply and 3PL, from one company.',
-    strip: 'Pune · Ahmednagar · All Maharashtra',
+    title: 'Your trusted partner in logistics, cargo and', highlight: 'supply chain management',
+    text: 'Our comprehensive logistics solutions are designed to deliver reliable, efficient and cost-effective transportation, distribution, manpower and supply chain services across India.',
+    strip: 'Logistics, cargo and supply chain services across India',
   },
-  // Service list as given by the client.
+  servicesSub: 'Integrated logistics and supply chain solutions',
   services: [
-    { id: 'surface', icon: 'truck', title: 'Surface', text: 'Road transport and last mile delivery, every day.', items: [
+    { id: 'surface', icon: 'truck', title: 'Surface Logistics', text: 'Daily Local Delivery · PTL · FTL · LTL · Reverse Logistics', items: [
       'Daily service and last mile delivery in Pune local and Ahmednagar local',
       'PTL: part load service, all Maharashtra',
       'FTL: full truck load service, all Maharashtra',
       'LTL: less than truck load service, all Maharashtra',
       'Reverse logistics services',
     ] },
-    { id: 'modern-trade', icon: 'store', title: 'Modern Trade Delivery', text: 'Appointment deliveries to modern trade and quick commerce.', items: [
-      'Appointment delivery service, all Maharashtra',
-      'D Mart, Reliance Retail, Blinkit, Zepto and similar delivery services',
+    { id: 'modern-trade', icon: 'store', title: 'Modern Trade Logistics', text: 'Appointment-Based Delivery · Retail Distribution · Store Replenishment', items: [
+      'Appointment-based delivery, all Maharashtra',
+      'D Mart, Reliance Retail, Blinkit, Zepto and similar deliveries',
+      'Retail distribution',
+      'Store replenishment',
     ] },
-    { id: 'air', icon: 'plane', title: 'Air', text: 'Cargo by air when time matters.', items: [
-      'Domestic cargo services',
-      'International cargo services',
-      'Air express cargo services',
+    { id: 'air', icon: 'plane', title: 'Air Cargo Services', text: 'Domestic Air Cargo · International Air Cargo · Air Express Cargo', items: [
+      'Domestic air cargo',
+      'International air cargo',
+      'Air express cargo',
     ] },
-    { id: 'manpower', icon: 'people', title: 'Manpower Supply', text: 'Trained staff for warehouses, docks and delivery.', items: [
+    { id: 'manpower', icon: 'people', title: 'Manpower Supply', text: 'Delivery Staff · Warehouse Staff · Drivers · Loading & Unloading · Operations Staff', items: [
       'Delivery boys', 'Delivery riders', 'Last mile delivery staff', 'Loaders and unloaders', 'Drivers', 'Pickers and packers',
       'Dock supervisors', 'Data entry supervisors', 'Security guards', 'Forklift operators', 'Hamali workers',
     ] },
-    { id: 'contract', icon: 'box', title: '3PL and Contract Logistics', text: 'Your logistics run by us, end to end.', items: [
-      '3PL services',
-      'Contract logistics services',
+    { id: 'contract', icon: 'box', title: '3PL & Contract Logistics', text: 'Warehousing · Transportation Management · Distribution · End-to-End Logistics', items: [
+      'Warehousing',
+      'Transportation management',
+      'Distribution',
+      'End-to-end logistics',
     ] },
   ],
   // Facts taken from the service list above. No invented figures.
@@ -43,12 +48,12 @@ export const theme = {
     { value: 'India and abroad', label: 'Domestic and international air cargo' },
     { value: '11 roles', label: 'Manpower supplied on demand' },
   ],
-  // Draft copy written from the service list. Replace with the client's own words.
+  // Lead and body use the client's wording; the four points are drawn from the service list.
   about: {
     title: 'About All Ways',
-    lead: 'One company for moving goods and for the people who move them.',
-    body: 'All Ways Courier and Logistics runs daily deliveries in Pune and Ahmednagar and carries part and full truck loads across Maharashtra. We deliver by appointment to modern trade and quick commerce, send cargo by air within India and abroad, supply trained logistics staff, and run 3PL and contract logistics for businesses.',
-    points: ['Surface, air, manpower and 3PL under one roof', 'Appointment deliveries to modern trade and quick commerce', 'Reverse logistics handled', 'One point of contact'],
+    lead: 'Your trusted partner in logistics, cargo and supply chain management.',
+    body: 'Our comprehensive logistics solutions are designed to deliver reliable, efficient and cost-effective transportation, distribution, manpower and supply chain services across India. From daily local delivery in Pune and Ahmednagar to air cargo, trained manpower and end-to-end contract logistics, one team handles it.',
+    points: ['Integrity', 'Reliability', 'Trust', 'Surface, air, manpower and 3PL under one roof'],
   },
   // Sample data only. Nothing here talks to a server.
   demo: {

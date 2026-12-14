@@ -1,4 +1,4 @@
-# All Ways Courier and Logistics: website
+# All Ways Logistics & Cargo Services: website
 
 Single-page company site (Corporate Classic template): hero with tracking / quote / pickup box,
 services, coverage, about and contact.

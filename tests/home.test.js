@@ -58,3 +58,9 @@ test('contact buttons open the matching form', () => {
   sales.click(); expect(dialog().textContent).toContain('Request a call');
   expect(document.querySelectorAll('[role="dialog"]').length).toBe(1);
 });
+
+test('service cards are numbered 01 to 05 and the section carries the client heading', () => {
+  expect([...root.querySelectorAll('#services .service .num')].map((n) => n.textContent)).toEqual(['01', '02', '03', '04', '05']);
+  expect(root.querySelector('#services .sub').textContent).toBe(theme.servicesSub);
+  expect(root.querySelector('footer').textContent).toContain(theme.tagline);
+});
