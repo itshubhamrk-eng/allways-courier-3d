@@ -1,9 +1,9 @@
 # All Ways Logistics & Cargo Services: website
 
-Single-page company site (Corporate Classic template): hero with tracking / quote / pickup box,
+Single-page company site (Corporate Classic template): hero with moving scene and service finder,
 services, coverage, about and contact.
 
-Tracking uses three sample numbers (`AWC1001` to `AWC1003`). Forms validate but send nothing: there is no server yet.
+Forms validate but send nothing: there is no server yet.
 
 ```bash
 npm install
@@ -12,7 +12,7 @@ npm test         # automatic checks
 npm run build    # static site in dist/
 ```
 
-All company text lives in `src/theme.js`: name, colours, hero text, services, coverage, about, sample tracking.
+All company text lives in `src/theme.js`: name, colours, hero text, services, coverage, about.
 
 The earlier 3D concept is kept under the git tag `v1-3d`. Template mockups are in `mockups/templates.html`.
 

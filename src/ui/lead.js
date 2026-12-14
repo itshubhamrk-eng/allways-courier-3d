@@ -10,7 +10,7 @@ const COPY = {
 };
 let serial = 0;
 
-export function leadForm(kind, services = []) {
+export function leadForm(kind, services = [], selected = '') {
   const copy = COPY[kind] ?? COPY.sales, uid = ++serial;
   const wrap = el('div', 'lead-form'), form = el('form'); form.noValidate = true;
   const make = (labelText, name, tag = 'input', attrs = {}) => {
@@ -26,6 +26,7 @@ export function leadForm(kind, services = []) {
     const service = make('Service', 'service', 'select');
     service.input.append(el('option', '', 'Choose a service'), ...services.map((title) => el('option', '', title)));
     service.input.firstChild.value = '';
+    if (services.includes(selected)) service.input.value = selected;
   }
   make(copy.message, 'message', 'textarea', { maxlength: '500', rows: '3' });
   const go = el('button', 'primary', copy.button); go.type = 'submit';

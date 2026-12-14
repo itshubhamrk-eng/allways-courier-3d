@@ -1,7 +1,6 @@
 // The whole home page below the top bar, built from the theme: hero with action box, services, coverage, about, contact, footer.
 import { openPanel, el } from './panel.js';
 import { leadForm } from './lead.js';
-import { mountTrack } from './track.js';
 
 // Fixed line icons. Constant markup only, never visitor text.
 const ICONS = {
@@ -19,22 +18,44 @@ function icon(name) {
   return svg;
 }
 
-function actionBox(theme) {
-  const box = el('div', 'actions'), list = el('div', 'tabs'); list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', 'Quick actions');
-  const trackForm = el('form', 'track-row'), label = el('label', 'sr', 'Tracking number'), input = el('input'), go = el('button', 'btn', 'Track');
-  input.id = 'track-input'; label.htmlFor = input.id; input.name = 'awb'; input.placeholder = 'Enter tracking number'; input.maxLength = 40; input.autocomplete = 'off'; go.type = 'submit';
-  trackForm.setAttribute('role', 'search'); trackForm.append(label, input, go);
-  const trackPane = el('div'); trackPane.append(trackForm, el('p', 'demo-note', 'Sample tracking. Try AWC1001, AWC1002 or AWC1003.'));
-  mountTrack(trackForm, input);
-  const tabs = [
-    ['Track parcel', trackPane],
-    ['Get a quote', leadForm('quote', theme.services.map((s) => s.title))],
-    ['Book a pickup', leadForm('pickup')],
-  ].map(([title, content], i) => {
-    const tab = el('button', 'tab', title), pane = el('div', 'tab-pane');
-    tab.type = 'button'; tab.id = `tab-${i}`; pane.id = `pane-${i}`;
+// Decorative hero picture: truck on a moving road, plane overhead. Constant markup only.
+const SCENE = `
+  <g class="stars"><circle cx="60" cy="48" r="2"/><circle cx="170" cy="92" r="1.5"/><circle cx="330" cy="40" r="2"/><circle cx="455" cy="110" r="1.5"/><circle cx="250" cy="130" r="1.5"/></g>
+  <path class="arc" d="M-20 170 Q 260 -30 540 90"/>
+  <g class="plane"><path d="M21 15l-8-4V5a1.5 1.5 0 0 0-3 0v6l-8 4v2l8-2v4l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4l8 2z" transform="rotate(68 12 12) scale(2)"/></g>
+  <g class="skyline"><path d="M0 290V236h58v54zM78 290v-84h40v84zM134 290v-48l44-22 44 22v48zM246 290v-66h70v66zM336 290v-96h34v96zM392 290v-50h92v50zM520 290V236h58v54zM598 290v-84h40v84zM654 290v-48l44-22 44 22v48zM766 290v-66h70v66zM856 290v-96h34v96zM912 290v-50h92v50z"/></g>
+  <rect class="ground" x="0" y="290" width="520" height="90"/>
+  <line class="lane" x1="-60" y1="338" x2="580" y2="338"/>
+  <g class="truck">
+    <rect class="body" x="120" y="196" width="170" height="92" rx="8"/>
+    <text x="205" y="251" text-anchor="middle"></text>
+    <path class="body" d="M298 226h46l34 32v30h-80z"/>
+    <path class="glass" d="M310 236h30l20 20h-50z"/>
+    <g class="wheel"><circle cx="170" cy="294" r="20"/><circle class="hub" cx="170" cy="294" r="7"/></g>
+    <g class="wheel"><circle cx="336" cy="294" r="20"/><circle class="hub" cx="336" cy="294" r="7"/></g>
+  </g>`;
+function scene(logoText) {
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 520 380'); svg.setAttribute('class', 'scene'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  svg.innerHTML = SCENE;
+  svg.querySelector('.truck text').textContent = logoText;
+  return svg;
+}
+
+/** Hero box: pick a service, read what it covers, ask for a quote with it already chosen. */
+function finder(theme) {
+  const box = el('div', 'actions'), list = el('div', 'tabs'); list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', 'Find a service');
+  const titles = theme.services.map((s) => s.title);
+  const tabs = theme.services.map((s, i) => {
+    const tab = el('button', 'tab'), pane = el('div', 'tab-pane'), tags = el('ul', 'tags'), row = el('div', 'finder-row');
+    tab.type = 'button'; tab.id = `tab-${i}`; pane.id = `pane-${i}`; tab.append(icon(s.icon), el('span', '', s.short));
     tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', pane.id);
-    pane.setAttribute('role', 'tabpanel'); pane.setAttribute('aria-labelledby', tab.id); pane.append(content);
+    pane.setAttribute('role', 'tabpanel'); pane.setAttribute('aria-labelledby', tab.id);
+    s.items.slice(0, 4).forEach((item) => tags.append(el('li', '', item.label)));
+    if (s.items.length > 4) tags.append(el('li', 'more', `+${s.items.length - 4} more`));
+    const quote = el('button', 'btn', 'Get a quote'), more = el('a', 'text-link', 'See details'); quote.type = 'button'; more.href = `#service-${s.id}`;
+    quote.addEventListener('click', () => openPanel('Get a quote', leadForm('quote', titles, s.title)));
+    row.append(quote, more); pane.append(el('h3', '', s.title), el('p', '', s.text), tags, row);
     return { tab, pane };
   });
   const select = (index, focus) => tabs.forEach(({ tab, pane }, i) => {
@@ -49,16 +70,27 @@ function actionBox(theme) {
       if (step) { e.preventDefault(); select((i + step + tabs.length) % tabs.length, true); }
     });
   });
-  list.append(...tabs.map((t) => t.tab)); box.append(list, ...tabs.map((t) => t.pane)); select(0);
+  list.append(...tabs.map((t) => t.tab)); box.append(el('p', 'finder-title', 'What do you need?'), list, ...tabs.map((t) => t.pane)); select(0);
   return box;
+}
+
+/** Fade sections in as they scroll into view. Skipped where the browser cannot observe, so nothing stays hidden. */
+function reveal(nodes) {
+  if (typeof IntersectionObserver !== 'function') return;
+  const watch = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); watch.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  nodes.forEach((n) => { n.classList.add('reveal'); watch.observe(n); });
 }
 
 export function mountHome(root, theme) {
   const section = (id, className) => { const s = el('section', className); s.id = id; const w = el('div', 'wrap'); s.append(w); root.append(s); return w; };
 
   const hero = section('hero', 'hero'), heroText = el('div'), h1 = el('h1', '', `${theme.hero.title} `), art = el('div', 'art');
-  h1.append(el('em', '', theme.hero.highlight), '.'); art.append(icon('truck'));
-  heroText.append(h1, el('p', 'hero-text', theme.hero.text), actionBox(theme)); hero.append(heroText, art);
+  h1.append(el('em', '', theme.hero.highlight), '.'); art.append(scene(theme.logoText));
+  heroText.append(h1, el('p', 'hero-text', theme.hero.text), finder(theme)); hero.append(heroText, art);
+
+  const clients = section('clients', 'strip'), track = el('div', 'marquee');
+  [0, 1].forEach((n) => { const g = el('div', 'names'); if (n) g.setAttribute('aria-hidden', 'true'); theme.clients.forEach((name) => g.append(el('span', '', name))); track.append(g); });
+  clients.append(el('p', 'strip-label', 'Appointment deliveries to'), track);
 
   const services = section('services', 'band');
   services.append(el('h2', '', 'Our services'), el('p', 'sub', theme.servicesSub), el('p', 'lede', theme.servicesIntro));
@@ -88,6 +120,7 @@ export function mountHome(root, theme) {
   contact.append(el('h2', '', 'Ready to send?'), el('p', '', 'Book a pickup in a minute, or talk to our team about your business.'), row);
 
   const footer = el('footer', 'foot'), fw = el('div', 'wrap');
-  fw.append(el('b', '', theme.name), el('span', '', theme.tagline), el('span', 'foot-note', 'Tracking and forms on this page are samples and send nothing yet.'));
+  fw.append(el('b', '', theme.name), el('span', '', theme.tagline), el('span', 'foot-note', 'Forms on this page are samples and send nothing yet.'));
   footer.append(fw); root.append(footer);
+  reveal([...root.querySelectorAll('.service, .fact, .about .wrap > *')]);
 }

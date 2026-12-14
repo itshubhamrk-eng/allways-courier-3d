@@ -37,3 +37,8 @@ test('typed text never becomes markup', () => {
   fill(form, 'name', '<img src=x onerror=alert(1)>'); fill(form, 'phone', '9876543210'); submit(form);
   expect(wrap.querySelector('img')).toBeNull();
 });
+
+test('a quote form can open with a service already chosen', () => {
+  const quote = leadForm('quote', ['Surface', 'Air'], 'Air');
+  expect(quote.querySelector('select[name="service"]').value).toBe('Air');
+});

@@ -24,28 +24,46 @@ test('every link in the top bar points at a section that exists', () => {
   targets.forEach((id) => expect(root.querySelector(`#${id}`), id).not.toBeNull());
 });
 
-test('hero box starts on tracking and shows one tab at a time', () => {
-  expect(tabs().map((t) => t.textContent)).toEqual(['Track parcel', 'Get a quote', 'Book a pickup']);
-  expect(tabs().map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false']);
+test('hero has a service finder: one tab per service, one shown at a time', () => {
+  expect(tabs().map((t) => t.textContent)).toEqual(theme.services.map((s) => s.short));
+  expect(tabs().map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false', 'false', 'false']);
   expect(visiblePanels().length).toBe(1);
-  tabs()[1].click();
-  expect(tabs().map((t) => t.getAttribute('aria-selected'))).toEqual(['false', 'true', 'false']);
+  expect(visiblePanels()[0].textContent).toContain(theme.services[0].text);
+  tabs()[2].click();
+  expect(tabs()[2].getAttribute('aria-selected')).toBe('true');
   expect(visiblePanels().length).toBe(1);
-  expect(visiblePanels()[0].id).toBe(tabs()[1].getAttribute('aria-controls'));
+  expect(visiblePanels()[0].id).toBe(tabs()[2].getAttribute('aria-controls'));
+  expect(visiblePanels()[0].textContent).toContain(theme.services[2].text);
 });
 
-test('the quote tab lets the visitor pick any of the services', () => {
-  tabs()[1].click();
-  const options = [...visiblePanels()[0].querySelectorAll('select[name="service"] option')].map((o) => o.textContent);
-  expect(options.slice(1)).toEqual(theme.services.map((s) => s.title));
+test('asking for a quote from the finder opens the form with that service already chosen', () => {
+  tabs()[3].click();
+  visiblePanels()[0].querySelector('button').click();
+  expect(dialog().querySelector('select[name="service"]').value).toBe(theme.services[3].title);
 });
 
-test('tracking from the hero box opens the result panel, marked as sample data', () => {
-  const form = visiblePanels()[0].querySelector('form');
-  form.querySelector('input').value = 'awc1001';
-  form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-  expect(dialog().textContent).toContain('In transit');
-  expect(dialog().textContent).toContain('Demo data');
+test('arrow keys move between finder tabs', () => {
+  tabs()[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+  expect(tabs()[4].getAttribute('aria-selected')).toBe('true');
+});
+
+test('there is no tracking anywhere on the page', () => {
+  expect(root.querySelector('input[name="awb"]')).toBeNull();
+  expect(root.textContent).not.toMatch(/track parcel|tracking number|AWC1/i);
+  expect(root.querySelector('[role="search"]')).toBeNull();
+});
+
+test('hero shows a decorative moving scene carrying the logo text', () => {
+  const scene = root.querySelector('#hero svg.scene');
+  expect(scene.getAttribute('aria-hidden')).toBe('true');
+  expect(scene.querySelector('.truck text').textContent).toBe(theme.logoText);
+});
+
+test('the names strip lists who the client delivers to, twice over for the loop, read once', () => {
+  const groups = root.querySelectorAll('#clients .names');
+  expect(groups.length).toBe(2);
+  expect([...groups[0].querySelectorAll('span')].map((n) => n.textContent)).toEqual(theme.clients);
+  expect(groups[1].getAttribute('aria-hidden')).toBe('true');
 });
 
 test('coverage band shows the coverage facts from the theme', () => {
