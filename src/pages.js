@@ -23,7 +23,7 @@ function icon(name) {
 }
 function photo(theme, key, className = '') {
   const img = el('img', className), p = theme.photos[key];
-  img.src = p.src; img.alt = p.alt; img.loading = key === 'hero' ? 'eager' : 'lazy'; img.decoding = 'async';
+  img.src = p.src; img.alt = p.alt; img.loading = key === 'home-banner' ? 'eager' : 'lazy'; img.decoding = 'async';
   return img;
 }
 const link = (text, href, className = '') => { const a = el('a', className, text); a.setAttribute('href', href); return a; };
@@ -33,10 +33,10 @@ function builder(root, theme) {
   const section = (id, className) => { const s = el('section', className); s.id = id; const w = el('div', 'wrap'); s.append(w); root.append(s); return { s, w }; };
   return {
     hero() {
-      const { s, w } = section('hero', 'hero'), h1 = el('h1', '', `${theme.hero.title} `), row = el('div', 'btn-row');
+      const { s, w } = section('hero', 'hero'), h1 = el('h1', '', `${theme.hero.title} `), row = el('div', 'btn-row'), pic = el('div', 'hero-picture');
       const quote = el('button', 'btn big', 'Get a quote'); quote.type = 'button'; quote.addEventListener('click', () => openQuote(theme));
       h1.append(el('em', '', theme.hero.highlight), '.'); row.append(quote, link('Our services', 'services.html', 'btn big line'));
-      s.prepend(photo(theme, 'hero', 'cover'));
+      pic.append(photo(theme, 'home-banner')); s.prepend(pic); w.classList.add('hero-copy');
       w.append(el('p', 'eyebrow', theme.tagline), h1, el('p', 'hero-text', theme.hero.text), row);
     },
     banner(key, title, text) {
@@ -115,7 +115,7 @@ function builder(root, theme) {
 
 export function renderPage(name, root, theme) {
   const b = builder(root, theme);
-  if (name === 'about') { b.banner('about', 'About us', theme.about.lead); b.about(false); b.why(); b.coverage(); b.cta(); }
+  if (name === 'about') { b.banner('manpower', 'About us', theme.about.lead); b.about(false); b.why(); b.coverage(); b.cta(); }
   else if (name === 'services') { b.banner('contract', 'Our services', theme.servicesSub); b.serviceRows(); b.coverage(); b.cta(); }
   else if (name === 'contact') { b.banner('contact', 'Contact us', 'Tell us what you need moved. We will get back to you.'); b.contactForm(); }
   else { b.hero(); b.clients(); b.serviceCards(); b.about(true); b.why(); b.process(); b.coverage(); b.cta(); }

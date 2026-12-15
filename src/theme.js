@@ -1,8 +1,8 @@
 // The only file that knows the brand. Swap the client in here: name, colours, copy and services.
 export const theme = {
-  name: 'All Ways Logistics & Courier',
-  logoText: 'ALL WAYS',
-  logoSub: 'Logistics & Courier',
+  name: "All Way's Logistics & Cargo",
+  logoText: "All Way's",
+  logoSub: 'Logistics & Cargo',
   tagline: 'Integrity. Reliability. Trust.',
   colors: { brand: '#ff5a1f', ink: '#18225a', paper: '#ffffff', ok: '#22c55e' },
   // Headline, intro and service names are the client's own copy.
@@ -59,7 +59,7 @@ export const theme = {
       { label: 'Dedicated Logistics Operations', text: 'Customized logistics solutions under long-term business contracts.' },
       { label: 'Supply Chain Management', text: 'Integrated logistics planning and operational management.' },
     ] },
-    { id: 'vehicles', short: 'Vehicles', icon: 'truck', title: 'Contract-Based Vehicle Placement Services', text: 'ALL WAYS LOGISTICS & COURIER offers dedicated commercial vehicles on monthly and long-term contracts for transportation, distribution and logistics operations.', slogan: 'Dedicated Vehicles. Flexible Contracts. Reliable Logistics.', items: [
+    { id: 'vehicles', short: 'Vehicles', icon: 'truck', title: 'Contract-Based Vehicle Placement Services', text: "ALL WAY'S LOGISTICS & CARGO offers dedicated commercial vehicles on monthly and long-term contracts for transportation, distribution and logistics operations.", slogan: 'Dedicated Vehicles. Flexible Contracts. Reliable Logistics.', items: [
       { label: 'Vehicle Options', text: 'Three-Wheelers, Tata Ace, Pickup, 14–17 Ft, 19–22 Ft Containers.' },
       { label: 'Flexible Packages', text: 'Monthly Rental, Vehicle with Driver, Vehicle + Driver + Fuel, Fixed Route and Per-KM Contracts.' },
       { label: 'Serving', text: 'Retail, E-commerce, Warehousing, Manufacturing and FMCG sectors.' },
@@ -74,9 +74,9 @@ export const theme = {
   ],
   // The client's commitment statement.
   about: {
-    title: 'About All Ways',
+    title: "About All Way's",
     lead: 'Your trusted partner in logistics, cargo and supply chain management.',
-    body: 'At All Ways Logistics & Courier we are committed to delivering reliable, efficient and scalable logistics solutions through a strong transportation network, professional manpower and customer-focused operations.',
+    body: "At All Way's Logistics & Cargo we are committed to delivering reliable, efficient and scalable logistics solutions through a strong transportation network, professional manpower and customer-focused operations.",
   },
   // Titles come from the client's tagline and commitment statement; the one-line explanations are draft copy.
   whyUs: [
@@ -100,16 +100,16 @@ export const theme = {
     { label: 'Services', href: 'services.html', page: 'services' },
     { label: 'Contact', href: 'contact.html', page: 'contact' },
   ],
-  // Free-licence stock photos (Unsplash). Replace with the client's own pictures when available.
+  // Client-supplied pictures, except contact.jpg (Unsplash stock, see public/photos/CREDITS.md).
   photos: {
-    hero: { src: 'photos/hero.jpg', alt: 'Small pickup truck on a road beside green fields' },
-    surface: { src: 'photos/surface.jpg', alt: 'Cargo trucks on a ghat road in Maharashtra' },
-    'modern-trade': { src: 'photos/modern-trade.jpg', alt: 'Small delivery truck beside stacked crates of goods' },
-    air: { src: 'photos/air.jpg', alt: 'Aircraft in flight seen from above' },
-    manpower: { src: 'photos/manpower.jpg', alt: 'Worker at a goods loading point' },
-    contract: { src: 'photos/contract.jpg', alt: 'Parcels and cartons stacked for dispatch' },
-    vehicles: { src: 'photos/vehicles.jpg', alt: 'Three-wheeler and pickup truck parked on a street' },
-    about: { src: 'photos/about.jpg', alt: 'Van loaded with parcels for delivery' },
+    'home-banner': { src: 'photos/home-banner.jpg', alt: "All Way's Logistics & Cargo truck at a warehouse beside a cargo plane being loaded" },
+    surface: { src: 'photos/surface.jpg', alt: 'Loaded truck on the highway and a team moving pallets into a warehouse' },
+    'modern-trade': { src: 'photos/modern-trade.jpg', alt: 'Delivery partner handing a parcel to a customer outside a store' },
+    air: { src: 'photos/air.jpg', alt: 'Cargo pallets being loaded into an aircraft on the apron' },
+    manpower: { src: 'photos/manpower.jpg', alt: 'Team of drivers, loaders, supervisors and security staff' },
+    contract: { src: 'photos/contract.jpg', alt: '3PL team at a warehouse: warehousing, transportation and distribution' },
+    vehicles: { src: 'photos/vehicles.jpg', alt: 'Fleet of branded vans and trucks ready for placement' },
+    about: { src: 'photos/about.jpg', alt: "All Way's Logistics & Cargo: surface, 3PL, air cargo, manpower, vehicle placement and modern trade delivery" },
     contact: { src: 'photos/contact.jpg', alt: 'Parcel being handed over to a customer' },
   },
   // Fill these in when the client sends them. Blank values are simply not shown.

@@ -19,7 +19,8 @@ test('four pages, each with its own html file that names its page and loads the 
     const html = readFileSync(file(item.href), 'utf8');
     expect(html).toContain(`data-page="${item.page}"`);
     expect(html).toContain('src="/src/main.js"');
-    expect(html).toContain('All Ways Logistics &amp; Courier');
+    expect(html).toContain("All Way's Logistics &amp; Cargo");
+    expect(html).not.toMatch(/Courier/);
     expect(html).not.toMatch(/Cargo Services/);
   });
   expect(theme.nav.map((n) => n.href)).toEqual(['index.html', 'about.html', 'services.html', 'contact.html']);
@@ -37,6 +38,15 @@ test('home page has the standard sections in order', () => {
   renderPage('home', root, theme);
   expect(ids()).toEqual(['hero', 'clients', 'services', 'about', 'why', 'process', 'coverage', 'contact']);
   expect(root.querySelector('#hero h1').textContent).toContain(theme.hero.highlight);
+});
+
+test('home banner is the client picture shown whole, with the headline beside it, not over it', () => {
+  renderPage('home', root, theme);
+  const img = root.querySelector('#hero .hero-picture img');
+  expect(img.getAttribute('src')).toBe('photos/home-banner.jpg');
+  expect(img.getAttribute('alt')).toBe(theme.photos['home-banner'].alt);
+  expect(root.querySelector('#hero .hero-picture h1')).toBeNull();
+  expect(root.querySelector('#hero .hero-copy h1')).not.toBeNull();
 });
 
 test('home shows one photo card per service, linking to its detail on the services page', () => {
@@ -105,14 +115,18 @@ test('an unknown page name falls back to home instead of a blank page', () => {
   expect(ids()[0]).toBe('hero');
 });
 
-test('header and footer show the four-ways logo mark beside the name', () => {
+test('header and footer show the swoosh-truck logo picture, named for screen readers', () => {
   const header = document.getElementById('h'), footer = document.getElementById('f'); mountHeader(header, theme, 'home'); mountFooter(footer, theme);
-  [header.querySelector('a.logo'), footer.querySelector('.foot-brand .logo')].forEach((logo) => {
-    expect(logo.querySelector('svg.mark').getAttribute('aria-hidden')).toBe('true');
-    expect(logo.querySelectorAll('svg.mark path').length).toBe(4);
-    expect(logo.querySelector('.logo-name').textContent).toBe(theme.logoText);
-    expect(logo.querySelector('.logo-sub').textContent).toBe('Logistics & Courier');
+  const head = header.querySelector('a.logo'), foot = footer.querySelector('.foot-brand .logo');
+  expect(head.getAttribute('aria-label')).toBe(`${theme.name} home`);
+  expect(head.querySelector('img').getAttribute('src')).toBe('brand/logo.svg');
+  expect(foot.querySelector('img').getAttribute('src')).toBe('brand/logo-white.svg');
+  [head, foot].forEach((logo) => {
+    const img = logo.querySelector('img');
+    expect(existsSync(file(`public/${img.getAttribute('src')}`))).toBe(true);
+    expect(img.getAttribute('alt')).toBe(head === logo ? '' : theme.name);
   });
+  expect(readFileSync(file('public/brand/logo.svg'), 'utf8')).not.toMatch(/<text/);
 });
 
 test('every page links the logo as its browser tab icon', () => {

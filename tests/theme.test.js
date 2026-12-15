@@ -1,10 +1,10 @@
 import { theme, applyTheme } from '../src/theme.js';
 
 test('brand values', () => {
-  expect(theme.name).toBe('All Ways Logistics & Courier');
-  expect(JSON.stringify(theme)).not.toMatch(/cargo services|logistics ?& ?cargo/i);
+  expect(theme.name).toBe("All Way's Logistics & Cargo");
+  expect(JSON.stringify(theme)).not.toMatch(/courier|cargo services/i);
   expect(theme.tagline).toBe('Integrity. Reliability. Trust.');
-  expect(theme.logoText).toBe('ALL WAYS');
+  expect(theme.logoText).toBe("All Way's");
   expect(theme.colors.brand).toBe('#ff5a1f');
   expect(theme.colors.ink).toBe('#18225a');
 });

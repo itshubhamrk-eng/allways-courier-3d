@@ -3,21 +3,8 @@ import { openPanel, el } from './panel.js';
 import { leadForm } from './lead.js';
 import { mountMenu } from './menu.js';
 
-// Four-ways logo mark: arrows in every direction, one in the brand colour. Constant markup only.
-const ARROW = 'M0 -50 L18 -28 H7 V-9 H-7 V-28 H-18 Z';
-export function logoMark() {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '-56 -56 112 112'); svg.setAttribute('class', 'mark'); svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML = [0, 90, 180, 270].map((turn) => `<path d="${ARROW}" transform="rotate(${turn})"${turn === 90 ? ' class="go"' : ''}/>`).join('') + '<circle r="5" class="go"/>';
-  return svg;
-}
-
-/** Mark plus two-line wordmark: name, and the short line under it. */
-export function logoContent(theme) {
-  const words = el('span', 'logo-words');
-  words.append(el('span', 'logo-name', theme.logoText), el('span', 'logo-sub', theme.logoSub));
-  return [logoMark(), words];
-}
+/** Logo picture. In the header the link carries the name, so the picture itself is silent. */
+function logoImage(src, alt) { const img = el('img', 'logo-img'); img.src = src; img.alt = alt; return img; }
 
 export const waLink = (number) => `https://wa.me/${String(number).replace(/\D/g, '')}`;
 export const telLink = (number) => `tel:${String(number).replace(/[^\d+]/g, '')}`;
@@ -34,7 +21,7 @@ export function fillUtil(node, theme) {
 
 export function mountHeader(header, theme, current) {
   const wrap = el('div', 'wrap'), logo = el('a', 'logo'), links = el('nav', 'links');
-  logo.append(...logoContent(theme)); logo.href = 'index.html'; logo.setAttribute('aria-label', `${theme.name} home`); links.setAttribute('aria-label', 'Pages');
+  logo.append(logoImage('brand/logo.svg', '')); logo.href = 'index.html'; logo.setAttribute('aria-label', `${theme.name} home`); links.setAttribute('aria-label', 'Pages');
   theme.nav.forEach((item) => { const a = el('a', '', item.label); a.setAttribute('href', item.href); if (item.page === current) a.setAttribute('aria-current', 'page'); links.append(a); });
   const quote = el('button', 'btn', 'Get a quote'), menu = el('button', 'menu-button'); quote.type = menu.type = 'button';
   menu.id = 'menu-button'; menu.setAttribute('aria-label', 'Menu'); menu.setAttribute('aria-expanded', 'false'); menu.append(el('i'), el('i'), el('i'));
@@ -47,7 +34,7 @@ export function mountFooter(footer, theme) {
   const wrap = el('div', 'wrap foot-grid');
   const column = (className, title, nodes) => { const c = el('div', className); c.append(el('h4', '', title), ...nodes); return c; };
   const link = (text, href) => { const a = el('a', '', text); a.setAttribute('href', href); return a; };
-  const brand = el('div', 'foot-brand'); const footLogo = el('b', 'logo'); footLogo.append(...logoContent(theme));
+  const brand = el('div', 'foot-brand'); const footLogo = el('b', 'logo'); footLogo.append(logoImage('brand/logo-white.svg', theme.name));
   brand.append(footLogo, el('p', '', theme.name), el('p', 'foot-tag', theme.tagline));
   const c = theme.contact, contact = [];
   if (c.phone) contact.push(link(c.phone, telLink(c.phone)));
